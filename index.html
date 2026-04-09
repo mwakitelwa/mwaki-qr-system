@@ -1,0 +1,5317 @@
+<!DOCTYPE html>
+<html lang="sw" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="description" content="Mfumo wa kisasa wa kuzalisha na kusoma Barcode na QR Code"/>
+  <meta name="theme-color" content="#6366f1" />
+  <title>📦 CodeMaster Pro | Barcode & QR Generator</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/minified/html5-qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-with-logos@1.1.0/dist/qrcode-with-logos.min.js"></script>
+
+  <style>
+    :root {
+      --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --bg-secondary: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      --bg-card: rgba(255, 255, 255, 0.25);
+      --bg-card-hover: rgba(255, 255, 255, 0.35);
+      --bg-input: rgba(255, 255, 255, 0.5);
+      --bg-input-focus: rgba(255, 255, 255, 0.8);
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --text-inverse: #ffffff;
+      --text-muted: #94a3b8;
+      --accent-primary: #6366f1;
+      --accent-secondary: #8b5cf6;
+      --accent-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+      --accent-hover: #4f46e5;
+      --accent-glow: rgba(99, 102, 241, 0.5);
+      --border-glass: 1px solid rgba(255, 255, 255, 0.3);
+      --border-focus: 2px solid rgba(99, 102, 241, 0.6);
+      --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+      --shadow-glass-lg: 0 16px 48px 0 rgba(31, 38, 135, 0.25);
+      --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+      --shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      --blur-sm: blur(4px);
+      --blur-md: blur(8px);
+      --blur-lg: blur(16px);
+      --backdrop-glass: saturate(180%) blur(20px);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-xl: 36px;
+      --radius-full: 9999px;
+      --transition-fast: 150ms ease;
+      --transition-normal: 300ms ease;
+      --transition-slow: 500ms ease;
+      --transition-bounce: 300ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      --z-dropdown: 100;
+      --z-sticky: 200;
+      --z-modal: 300;
+      --z-toast: 400;
+      --z-tooltip: 500;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      --bg-secondary: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      --bg-card: rgba(30, 41, 59, 0.4);
+      --bg-card-hover: rgba(30, 41, 59, 0.6);
+      --bg-input: rgba(51, 65, 85, 0.5);
+      --bg-input-focus: rgba(51, 65, 85, 0.8);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-inverse: #0f172a;
+      --text-muted: #64748b;
+      --accent-primary: #818cf8;
+      --accent-secondary: #a78bfa;
+      --accent-gradient: linear-gradient(135deg, #818cf8 0%, #a78bfa 50%, #f0abfc 100%);
+      --accent-hover: #6366f1;
+      --accent-glow: rgba(129, 140, 248, 0.4);
+      --border-glass: 1px solid rgba(255, 255, 255, 0.15);
+      --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+      --shadow-glass-lg: 0 16px 48px 0 rgba(0, 0, 0, 0.6);
+      --shadow-glow: 0 0 20px rgba(129, 140, 248, 0.25);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-primary: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+        --bg-secondary: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        --bg-card: rgba(30, 41, 59, 0.4);
+        --text-primary: #f1f5f9;
+        --text-secondary: #cbd5e1;
+      }
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-primary);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background var(--transition-normal), color var(--transition-normal);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent-primary);
+      border-radius: var(--radius-full);
+      transition: var(--transition-fast);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-hover);
+    }
+
+    ::selection {
+      background: var(--accent-primary);
+      color: white;
+    }
+
+    :focus-visible {
+      outline: var(--border-focus);
+      outline-offset: 2px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: var(--shadow-glow); }
+      50% { box-shadow: 0 0 40px rgba(99, 102, 241, 0.6); }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    .animate-slide-up { animation: slideInUp 0.4s ease forwards; }
+    .animate-slide-right { animation: slideInRight 0.4s ease forwards; }
+    .animate-fade { animation: fadeIn 0.3s ease forwards; }
+    .animate-shimmer {
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+    .animate-bounce { animation: bounce 0.5s ease; }
+    .animate-rotate { animation: rotate 1s linear infinite; }
+
+    .app-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bg-decoration {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      opacity: 0.15;
+      filter: blur(60px);
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .bg-circle:nth-child(1) {
+      width: 600px;
+      height: 600px;
+      top: -200px;
+      right: -100px;
+      animation-delay: 0s;
+    }
+
+    .bg-circle:nth-child(2) {
+      width: 400px;
+      height: 400px;
+      bottom: -100px;
+      left: -50px;
+      animation-delay: -2s;
+    }
+
+    .bg-circle:nth-child(3) {
+      width: 300px;
+      height: 300px;
+      top: 50%;
+      right: 20%;
+      animation-delay: -4s;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-sticky);
+      padding: 1rem 2rem;
+      background: var(--bg-card);
+      backdrop-filter: var(--backdrop-glass);
+      -webkit-backdrop-filter: var(--backdrop-glass);
+      border-bottom: var(--border-glass);
+      box-shadow: var(--shadow-glass);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all var(--transition-normal);
+    }
+
+    header.scrolled {
+      padding: 0.75rem 2rem;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    [data-theme="dark"] header.scrolled {
+      background: rgba(30, 41, 59, 0.3);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      transition: transform var(--transition-fast);
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .logo i {
+      font-size: 2rem;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-text span:first-child {
+      font-size: 1.1rem;
+    }
+
+    .logo-text span:last-child {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      font-weight: 400;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .theme-toggle,
+    .history-toggle,
+    .settings-toggle {
+      background: var(--bg-card);
+      border: var(--border-glass);
+      padding: 0.625rem 1rem;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 0.875rem;
+      transition: all var(--transition-normal);
+      backdrop-filter: var(--blur-sm);
+    }
+
+    .theme-toggle:hover,
+    .history-toggle:hover,
+    .settings-toggle:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .theme-toggle i,
+    .history-toggle i,
+    .settings-toggle i {
+      font-size: 1.1rem;
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: var(--radius-sm);
+      transition: var(--transition-fast);
+    }
+
+    .mobile-menu-toggle:hover {
+      background: var(--bg-card);
+    }
+
+    .tabs-container {
+      display: flex;
+      justify-content: center;
+      margin: 2rem 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.5rem;
+      background: var(--bg-card);
+      backdrop-filter: var(--backdrop-glass);
+      -webkit-backdrop-filter: var(--backdrop-glass);
+      border: var(--border-glass);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-glass);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      padding: 0.875rem 1.5rem;
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      transition: all var(--transition-normal);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tab-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--accent-gradient);
+      opacity: 0;
+      transition: opacity var(--transition-normal);
+      border-radius: var(--radius-md);
+      z-index: -1;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      transform: translateY(-2px);
+    }
+
+    .tab-btn:hover::before {
+      opacity: 0.1;
+    }
+
+    .tab-btn.active {
+      color: white;
+      background: var(--accent-gradient);
+      box-shadow: var(--shadow-glow);
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active::before {
+      opacity: 0.2;
+    }
+
+    .tab-btn i {
+      font-size: 1.1rem;
+    }
+
+    .tab-content {
+      display: none;
+      animation: slideInUp 0.4s ease forwards;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: var(--backdrop-glass);
+      -webkit-backdrop-filter: var(--backdrop-glass);
+      border: var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-glass);
+      transition: all var(--transition-normal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent-gradient);
+      opacity: 0.8;
+    }
+
+    .glass-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-glass-lg);
+      border-color: var(--accent-primary);
+    }
+
+    .glass-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: var(--border-glass);
+    }
+
+    .glass-card-header i {
+      font-size: 1.5rem;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glass-card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .glass-card-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 500;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    label i {
+      color: var(--accent-primary);
+      font-size: 0.9rem;
+    }
+
+    label .required {
+      color: #ef4444;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="password"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.875rem 1.25rem;
+      border: var(--border-glass);
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      backdrop-filter: var(--blur-sm);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-family: inherit;
+      transition: all var(--transition-normal);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--text-muted);
+      opacity: 0.8;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border: var(--border-focus);
+      background: var(--bg-input-focus);
+      box-shadow: var(--shadow-glow);
+    }
+
+    input:disabled,
+    select:disabled,
+    textarea:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    input[type="color"] {
+      width: 60px;
+      height: 40px;
+      padding: 0;
+      border: var(--border-glass);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      background: transparent;
+    }
+
+    input[type="color"]::-webkit-color-swatch {
+      border: none;
+      border-radius: var(--radius-sm);
+    }
+
+    .select-wrapper {
+      position: relative;
+    }
+
+    .select-wrapper::after {
+      content: '\f107';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      pointer-events: none;
+      font-size: 0.9rem;
+    }
+
+    .select-wrapper select {
+      padding-right: 2.5rem;
+      appearance: none;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: var(--bg-input);
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      box-shadow: var(--shadow-glow);
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.875rem 1.5rem;
+      border: none;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all var(--transition-normal);
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--accent-gradient);
+      z-index: -1;
+      transition: opacity var(--transition-normal);
+      opacity: 1;
+    }
+
+    .btn {
+      color: white;
+      background: transparent;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+    }
+
+    .btn:active {
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border: var(--border-glass);
+      color: var(--text-primary);
+      box-shadow: none;
+    }
+
+    .btn-secondary::before {
+      opacity: 0;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .btn-outline::before {
+      opacity: 0;
+    }
+
+    .btn-outline:hover {
+      background: var(--accent-primary);
+      color: white;
+    }
+
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .btn-lg {
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+    }
+
+    .btn-icon {
+      padding: 0.75rem;
+      border-radius: var(--radius-md);
+    }
+
+    .btn-icon i {
+      font-size: 1.1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .btn-group .btn {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .btn-loading {
+      position: relative;
+      color: transparent !important;
+    }
+
+    .btn-loading::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border: 2px solid transparent;
+      border-top-color: white;
+      border-radius: 50%;
+      animation: rotate 0.8s linear infinite;
+    }
+
+    .output-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+      background: var(--bg-input);
+      border-radius: var(--radius-md);
+      margin-top: 1.5rem;
+      min-height: 250px;
+      justify-content: center;
+      border: var(--border-glass);
+      position: relative;
+    }
+
+    .output-area::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(99, 102, 241, 0.1), transparent 50%);
+      pointer-events: none;
+      border-radius: var(--radius-md);
+    }
+
+    .output-placeholder {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .output-placeholder i {
+      font-size: 3rem;
+      opacity: 0.3;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    #barcode-output svg {
+      max-width: 100%;
+      height: auto;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+    }
+
+    #qrcode-output canvas,
+    #qrcode-output img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      background: white;
+      box-shadow: var(--shadow-glass);
+    }
+
+    [data-theme="dark"] #qrcode-output canvas,
+    [data-theme="dark"] #qrcode-output img {
+      background: var(--bg-secondary);
+    }
+
+    .qr-with-logo {
+      position: relative;
+      display: inline-block;
+    }
+
+    .qr-logo-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-sm);
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid white;
+      box-shadow: var(--shadow-glass);
+    }
+
+    .qr-logo-overlay img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .scanner-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    #reader {
+      width: 100%;
+      max-width: 500px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 3px solid var(--accent-primary);
+      box-shadow: var(--shadow-glass-lg);
+      background: var(--bg-secondary);
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #reader:empty::before {
+      content: 'Camera haitaonekana mpaka utakapoanza';
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    #reader video {
+      width: 100%;
+      display: block;
+    }
+
+    .scan-controls {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .file-input-wrapper {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .file-input-wrapper input[type="file"] {
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    #scan-result {
+      width: 100%;
+      max-width: 500px;
+      margin-top: 1rem;
+      padding: 1.25rem;
+      background: var(--bg-card);
+      border: var(--border-glass);
+      border-radius: var(--radius-md);
+      word-break: break-all;
+      display: none;
+      animation: slideInUp 0.3s ease;
+    }
+
+    #scan-result.show {
+      display: block;
+    }
+
+    #scan-result strong {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--accent-primary);
+      font-size: 0.9rem;
+    }
+
+    #scan-result p {
+      font-family: monospace;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .scan-hint {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+      padding: 0.75rem;
+      background: var(--bg-input);
+      border-radius: var(--radius-sm);
+      border: var(--border-glass);
+    }
+
+    .scan-hint i {
+      margin-right: 0.5rem;
+      color: var(--accent-primary);
+    }
+
+    .history-panel {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 400px;
+      max-width: 90vw;
+      height: 100vh;
+      background: var(--bg-card);
+      backdrop-filter: var(--backdrop-glass);
+      -webkit-backdrop-filter: var(--backdrop-glass);
+      border-left: var(--border-glass);
+      box-shadow: var(--shadow-glass-lg);
+      z-index: var(--z-modal);
+      transition: right var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem;
+      overflow: hidden;
+    }
+
+    .history-panel.open {
+      right: 0;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: var(--border-glass);
+      margin-bottom: 1rem;
+    }
+
+    .history-header h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .history-close {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: var(--radius-sm);
+      transition: var(--transition-fast);
+    }
+
+    .history-close:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+    }
+
+    .history-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-right: 0.5rem;
+    }
+
+    .history-item {
+      background: var(--bg-input);
+      border: var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .history-item:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-primary);
+      transform: translateX(4px);
+    }
+
+    .history-item-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .history-item-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .history-item-title {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-item-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .history-empty {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+    }
+
+    .history-empty i {
+      font-size: 3rem;
+      opacity: 0.3;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .history-actions {
+      padding-top: 1rem;
+      border-top: var(--border-glass);
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .history-actions .btn {
+      flex: 1;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: calc(var(--z-modal) - 1);
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition-normal);
+    }
+
+    .overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: var(--z-toast);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: 350px;
+    }
+
+    .toast {
+      background: var(--bg-card);
+      backdrop-filter: var(--backdrop-glass);
+      -webkit-backdrop-filter: var(--backdrop-glass);
+      border: var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-glass-lg);
+      transform: translateX(200%);
+      transition: transform var(--transition-bounce);
+      animation: slideInRight 0.3s ease forwards;
+    }
+
+    .toast.show {
+      transform: translateX(0);
+    }
+
+    .toast-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .toast.success .toast-icon {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: white;
+    }
+
+    .toast.error .toast-icon {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+    }
+
+    .toast.info .toast-icon {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+    }
+
+    .toast.warning .toast-icon {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+    }
+
+    .toast-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .toast-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .toast-message {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.125rem;
+    }
+
+    .toast-close {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.25rem;
+      font-size: 1.1rem;
+      transition: var(--transition-fast);
+    }
+
+    .toast-close:hover {
+      color: var(--text-primary);
+    }
+
+    .qr-type-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .qr-type-card {
+      background: var(--bg-input);
+      border: var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .qr-type-card:hover,
+    .qr-type-card.active {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-primary);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .qr-type-card.active {
+      background: var(--accent-gradient);
+      border-color: transparent;
+    }
+
+    .qr-type-card.active i,
+    .qr-type-card.active span {
+      color: white;
+    }
+
+    .qr-type-card i {
+      font-size: 1.5rem;
+      color: var(--accent-primary);
+      transition: var(--transition-fast);
+    }
+
+    .qr-type-card span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: var(--transition-fast);
+    }
+
+    .qr-dynamic-form {
+      background: var(--bg-input);
+      border: var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .qr-dynamic-form .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .qr-dynamic-form .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .form-hint i {
+      font-size: 0.75rem;
+    }
+
+    .image-upload-area {
+      border: 2px dashed var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-normal);
+      background: var(--bg-input);
+    }
+
+    .image-upload-area:hover,
+    .image-upload-area.dragover {
+      border-color: var(--accent-primary);
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .image-upload-area i {
+      font-size: 3rem;
+      color: var(--accent-primary);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .image-upload-area p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .image-upload-area input {
+      display: none;
+    }
+
+    .image-preview {
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .image-preview.show {
+      display: block;
+    }
+
+    .image-preview img {
+      max-width: 100%;
+      max-height: 200px;
+      border-radius: var(--radius-sm);
+      border: var(--border-glass);
+      box-shadow: var(--shadow-glass);
+    }
+
+    .image-preview-controls {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      justify-content: center;
+    }
+
+    .isbn-validator {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .isbn-validator.valid {
+      color: #22c55e;
+    }
+
+    .isbn-validator.invalid {
+      color: #ef4444;
+    }
+
+    .isbn-validator i {
+      font-size: 0.9rem;
+    }
+
+    .wifi-encryption-select {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .wifi-encryption-select input[type="radio"] {
+      display: none;
+    }
+
+    .wifi-encryption-select label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 0.5rem;
+      background: var(--bg-card);
+      border: var(--border-glass);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: var(--transition-fast);
+      margin: 0;
+    }
+
+    .wifi-encryption-select input[type="radio"]:checked + label {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: white;
+    }
+
+    .vcard-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .geo-coordinates {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* Business Card & ID Styles */
+    .card-type-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-type-option {
+      background: var(--bg-input);
+      border: var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .card-type-option:hover,
+    .card-type-option.active {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-primary);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .card-type-option.active {
+      background: var(--accent-gradient);
+      border-color: transparent;
+    }
+
+    .card-type-option.active i,
+    .card-type-option.active h4,
+    .card-type-option.active p {
+      color: white;
+    }
+
+    .card-type-option i {
+      font-size: 2rem;
+      color: var(--accent-primary);
+    }
+
+    .card-type-option h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .card-type-option p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .card-preview-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    /* Orientation Toggle */
+    .orientation-toggle {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      background: var(--bg-input);
+      padding: 0.5rem;
+      border-radius: var(--radius-md);
+      border: var(--border-glass);
+    }
+
+    .orientation-btn {
+      flex: 1;
+      padding: 0.5rem 1rem;
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .orientation-btn.active {
+      background: var(--accent-primary);
+      color: white;
+    }
+
+    /* Business Card - Modern Professional Design */
+    .business-card-preview {
+      width: 100%;
+      max-width: 600px;
+      min-height: 360px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      position: relative;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.1);
+      overflow: hidden;
+      transition: all var(--transition-normal);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .business-card-preview::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .business-card-preview::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .business-card-preview.portrait {
+      max-width: 380px;
+      min-height: 600px;
+    }
+
+    .bc-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .business-card-preview.portrait .bc-header {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .bc-text-info {
+      flex: 1;
+    }
+
+    .bc-photo-container {
+      display: none !important;
+    }
+
+    .business-card-logo {
+      width: 90px;
+      height: 90px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      border: 3px solid rgba(255,255,255,0.5);
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      backdrop-filter: blur(10px);
+      transition: all var(--transition-normal);
+    }
+
+    .business-card-logo:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    }
+
+    .business-card-logo img {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .business-card-logo i {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .business-card-name {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .business-card-title {
+      font-size: 1.1rem;
+      font-weight: 500;
+      opacity: 0.95;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.5px;
+    }
+
+    .business-card-company {
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 0.75rem;
+      padding: 0.5rem 1rem;
+      background: rgba(255,255,255,0.2);
+      border-radius: 8px;
+      display: inline-block;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .business-card-contact {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: auto;
+      padding-top: 1.5rem;
+      border-top: 2px solid rgba(255,255,255,0.2);
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .business-card-preview.portrait .business-card-contact {
+      grid-template-columns: 1fr;
+    }
+
+    .business-card-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      font-size: 0.9rem;
+      padding: 0.5rem;
+      border-radius: 8px;
+      transition: all var(--transition-fast);
+    }
+
+    .business-card-contact-item:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .business-card-preview.portrait .business-card-contact-item {
+      justify-content: flex-start;
+    }
+
+    .business-card-contact-item i {
+      width: 32px;
+      height: 32px;
+      background: rgba(255,255,255,0.9);
+      color: #667eea;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: all var(--transition-fast);
+    }
+
+    .business-card-contact-item:hover i {
+      transform: scale(1.1);
+    }
+
+    .business-card-contact-item span {
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    /* Business Card QR Section */
+    .bc-qr-section {
+      width: 100%;
+      max-width: 500px;
+      background: var(--bg-card);
+      border: var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .bc-qr-preview {
+      background: white;
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    /* Enhanced ID Card Styles */
+    .id-card-preview {
+      width: 100%;
+      max-width: 400px;
+      background: white;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-glass-lg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .id-card-header-company {
+      background: var(--accent-gradient);
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .id-company-logo {
+      width: 50px;
+      height: 50px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      margin: 0 auto 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .id-company-logo img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .id-company-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .id-company-dept {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .id-card-body {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      padding: 1.5rem;
+      gap: 1.5rem;
+    }
+
+    .id-card-photo-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .id-card-photo {
+      width: 120px;
+      height: 150px;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      border: 3px solid var(--accent-primary);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .id-card-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .id-card-photo-placeholder {
+      font-size: 3rem;
+      color: var(--text-muted);
+    }
+
+    .id-card-signature {
+      width: 100%;
+      height: 40px;
+      border-bottom: 1px solid var(--text-muted);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      font-family: 'Brush Script MT', cursive;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      font-style: italic;
+    }
+
+    .id-signature-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 0.25rem;
+    }
+
+    .id-card-info-section {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .id-card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent-primary);
+    }
+
+    .id-card-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .id-card-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      padding-bottom: 0.5rem;
+    }
+
+    .id-card-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .id-card-value {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .id-card-footer {
+      background: var(--bg-secondary);
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: var(--border-glass);
+    }
+
+    .id-card-barcode {
+      flex: 1;
+      height: 50px;
+      display: flex;
+      align-items: center;
+    }
+
+    .id-validity {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .passport-preview {
+      width: 100%;
+      max-width: 300px;
+      height: 380px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: white;
+      position: relative;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-glass-lg);
+    }
+
+    .passport-preview::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: var(--radius-md);
+      pointer-events: none;
+    }
+
+    .passport-header {
+      text-align: center;
+      margin-bottom: 1rem;
+      z-index: 1;
+    }
+
+    .passport-header h4 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      opacity: 0.9;
+    }
+
+    .passport-photo {
+      width: 140px;
+      height: 180px;
+      background: white;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      z-index: 1;
+    }
+
+    .passport-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .passport-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 3rem;
+    }
+
+    .passport-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.25rem;
+      z-index: 1;
+    }
+
+    .passport-id {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      font-family: monospace;
+      z-index: 1;
+    }
+
+    .passport-stamp {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      border: 3px solid rgba(255,255,255,0.5);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      text-align: center;
+      transform: rotate(-15deg);
+      opacity: 0.7;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .card-actions .btn {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    @media (max-width: 1024px) {
+      .container {
+        padding: 1rem 1.5rem;
+      }
+      
+      header {
+        padding: 0.875rem 1.5rem;
+      }
+      
+      .logo {
+        font-size: 1.25rem;
+      }
+      
+      .logo i {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-menu-toggle {
+        display: block;
+      }
+      
+      .header-actions {
+        gap: 0.5rem;
+      }
+      
+      .theme-toggle span,
+      .history-toggle span,
+      .settings-toggle span {
+        display: none;
+      }
+      
+      .tabs {
+        width: 100%;
+        overflow-x: auto;
+        padding: 0.5rem;
+        -webkit-overflow-scrolling: touch;
+        justify-content: flex-start;
+      }
+      
+      .tab-btn {
+        padding: 0.75rem 1.25rem;
+        font-size: 0.9rem;
+        white-space: nowrap;
+      }
+      
+      .glass-card {
+        padding: 1.5rem;
+      }
+      
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .btn-group .btn {
+        width: 100%;
+      }
+      
+      .qr-type-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      
+      .toast-container {
+        left: 1rem;
+        right: 1rem;
+        max-width: none;
+        bottom: 1rem;
+      }
+      
+      .history-panel {
+        width: 100%;
+        max-width: 100vw;
+        right: -100%;
+      }
+
+      .business-card-preview {
+        max-width: 100%;
+        height: auto;
+        min
+      }
+
+      .business-card-preview.portrait {
+        max-width: 300px;
+        height: 500px;
+      }
+
+      .id-card-preview {
+        max-width: 100%;
+      }
+
+      .id-card-body {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .id-card-photo-section {
+        order: -1;
+      }
+
+      .card-type-selector {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo-text span:last-child {
+        display: none;
+      }
+      
+      .qr-type-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .scan-controls {
+        flex-direction: column;
+      }
+      
+      .file-input-wrapper {
+        width: 100%;
+      }
+      
+      .output-area {
+        padding: 1.5rem;
+      }
+
+      .wifi-encryption-select {
+        grid-template-columns: 1fr;
+      }
+
+      .geo-coordinates {
+        grid-template-columns: 1fr;
+      }
+
+      .business-card-preview {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .business-card-back {
+        display: none;
+      }
+
+      .id-card-body {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+      }
+
+      .id-card-photo {
+        width: 100px;
+        height: 130px;
+      }
+    }
+
+    .hidden { display: none !important; }
+    .visible { display: block !important; }
+    .flex { display: flex !important; }
+    .flex-col { flex-direction: column !important; }
+    .items-center { align-items: center !important; }
+    .justify-center { justify-content: center !important; }
+    .justify-between { justify-content: space-between !important; }
+    .gap-2 { gap: 0.5rem !important; }
+    .gap-4 { gap: 1rem !important; }
+    .mt-2 { margin-top: 0.5rem !important; }
+    .mt-4 { margin-top: 1rem !important; }
+    .mb-2 { margin-bottom: 0.5rem !important; }
+    .mb-4 { margin-bottom: 1rem !important; }
+    .text-center { text-align: center !important; }
+    .text-sm { font-size: 0.875rem !important; }
+    .text-lg { font-size: 1.125rem !important; }
+    .font-bold { font-weight: 700 !important; }
+    .opacity-50 { opacity: 0.5 !important; }
+    .cursor-pointer { cursor: pointer !important; }
+    .select-none { user-select: none !important; }
+    .pointer-events-none { pointer-events: none !important; }
+    
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media print {
+      body {
+        background: white !important;
+        color: black !important;
+      }
+      
+      header, .tabs-container, .btn-group, .toast-container, .history-panel, .overlay {
+        display: none !important;
+      }
+      
+      .glass-card {
+        background: white !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        padding: 1rem !important;
+      }
+      
+      .output-area {
+        background: white !important;
+        border: 1px solid #ccc !important;
+      }
+      
+      #qrcode-output canvas,
+      #qrcode-output img {
+        background: white !important;
+        box-shadow: none !important;
+      }
+
+      .business-card-preview,
+      .id-card-preview,
+      .passport-preview {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        page-break-inside: avoid;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    
+    <div class="bg-decoration">
+      <div class="bg-circle"></div>
+      <div class="bg-circle"></div>
+      <div class="bg-circle"></div>
+    </div>
+
+    <header id="mainHeader">
+      <a href="#" class="logo">
+        <i class="fas fa-qrcode"></i>
+        <div class="logo-text">
+          <span>CodeMaster</span>
+          <span>Pro Edition</span>
+        </div>
+      </a>
+      
+      <div class="header-actions">
+        <button class="history-toggle" id="historyToggle" aria-label="View History">
+          <i class="fas fa-history"></i>
+          <span>History</span>
+        </button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+          <i class="fas fa-moon"></i>
+          <span>Dark</span>
+        </button>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      
+      <div class="tabs-container">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="generate" role="tab" aria-selected="true" id="tab-generate">
+            <i class="fas fa-plus-circle"></i>
+            <span>Zalisha</span>
+          </button>
+          <button class="tab-btn" data-tab="cards" role="tab" aria-selected="false" id="tab-cards">
+            <i class="fas fa-id-card"></i>
+            <span>Kadi/ID</span>
+          </button>
+          <button class="tab-btn" data-tab="scan" role="tab" aria-selected="false" id="tab-scan">
+            <i class="fas fa-camera"></i>
+            <span>Scan</span>
+          </button>
+          <button class="tab-btn" data-tab="about" role="tab" aria-selected="false" id="tab-about">
+            <i class="fas fa-info-circle"></i>
+            <span>Maelezo</span>
+          </button>
+        </div>
+      </div>
+
+      <section id="generate" class="tab-content active" role="tabpanel" aria-labelledby="tab-generate">
+        
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <i class="fas fa-qrcode"></i>
+            <div>
+              <h2 class="glass-card-title">Zalisha QR Code</h2>
+              <p class="glass-card-subtitle">Chagua aina ya data na ingiza maelezo</p>
+            </div>
+          </div>
+
+          <div class="qr-type-grid" id="qrTypeGrid">
+            <div class="qr-type-card active" data-type="text">
+              <i class="fas fa-font"></i>
+              <span>Maandishi</span>
+            </div>
+            <div class="qr-type-card" data-type="url">
+              <i class="fas fa-link"></i>
+              <span>URL/Link</span>
+            </div>
+            <div class="qr-type-card" data-type="wifi">
+              <i class="fas fa-wifi"></i>
+              <span>WiFi</span>
+            </div>
+            <div class="qr-type-card" data-type="email">
+              <i class="fas fa-envelope"></i>
+              <span>Email</span>
+            </div>
+            <div class="qr-type-card" data-type="phone">
+              <i class="fas fa-phone"></i>
+              <span>Simu</span>
+            </div>
+            <div class="qr-type-card" data-type="sms">
+              <i class="fas fa-comment"></i>
+              <span>SMS</span>
+            </div>
+            <div class="qr-type-card" data-type="geo">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Mahali</span>
+            </div>
+            <div class="qr-type-card" data-type="vcard">
+              <i class="fas fa-address-card"></i>
+              <span>VCard</span>
+            </div>
+            <div class="qr-type-card" data-type="isbn">
+              <i class="fas fa-book"></i>
+              <span>ISBN</span>
+            </div>
+            <div class="qr-type-card" data-type="image">
+              <i class="fas fa-image"></i>
+              <span>Picha</span>
+            </div>
+          </div>
+
+          <div class="qr-dynamic-form" id="qrDynamicForm">
+            <div id="form-text" class="qr-form-type">
+              <div class="form-group full-width">
+                <label for="qr-text">
+                  <i class="fas fa-font"></i>
+                  Maandishi / Jumla <span class="required">*</span>
+                </label>
+                <textarea id="qr-text" placeholder="Ingiza maandishi yoyote..." rows="3">Karibu CodeMaster Pro!</textarea>
+                <p class="form-hint"><i class="fas fa-info-circle"></i> Unaweza kuandika maandishi yoyote ya Kiingereza au Kiswahili</p>
+              </div>
+            </div>
+
+            <div id="form-url" class="qr-form-type hidden">
+              <div class="form-group full-width">
+                <label for="qr-url">
+                  <i class="fas fa-link"></i>
+                  URL / Website Link <span class="required">*</span>
+                </label>
+                <input type="url" id="qr-url" placeholder="https://example.com" value="https://example.com">
+                <p class="form-hint"><i class="fas fa-info-circle"></i> Weka URL kamili kuanzia na https://</p>
+              </div>
+            </div>
+
+            <div id="form-wifi" class="qr-form-type hidden">
+              <div class="form-group">
+                <label for="wifi-ssid">
+                  <i class="fas fa-wifi"></i>
+                  Jina la Network (SSID) <span class="required">*</span>
+                </label>
+                <input type="text" id="wifi-ssid" placeholder="MyWiFiNetwork">
+              </div>
+              <div class="form-group">
+                <label for="wifi-password">
+                  <i class="fas fa-key"></i>
+                  Nenosiri (Password)
+                </label>
+                <input type="text" id="wifi-password" placeholder="Weka nenosiri kama lipo">
+              </div>
+              <div class="form-group">
+                <label>
+                  <i class="fas fa-shield-alt"></i>
+                  Aina ya Usalama
+                </label>
+                <div class="wifi-encryption-select">
+                  <input type="radio" name="wifi-encryption" id="wifi-wpa" value="WPA" checked>
+                  <label for="wifi-wpa">WPA/WPA2</label>
+                  
+                  <input type="radio" name="wifi-encryption" id="wifi-wep" value="WEP">
+                  <label for="wifi-wep">WEP</label>
+                  
+                  <input type="radio" name="wifi-encryption" id="wifi-nopass" value="nopass">
+                  <label for="wifi-nopass">Hakuna</label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="wifi-hidden">
+                  <i class="fas fa-eye"></i>
+                  Network Visible
+                </label>
+                <select id="wifi-hidden">
+                  <option value="false">Ndiyo (Visible)</option>
+                  <option value="true">Hapana (Hidden)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="form-email" class="qr-form-type hidden">
+              <div class="form-group">
+                <label for="email-to">
+                  <i class="fas fa-envelope"></i>
+                  Anwani ya Email <span class="required">*</span>
+                </label>
+                <input type="email" id="email-to" placeholder="user@example.com">
+              </div>
+              <div class="form-group">
+                <label for="email-subject">
+                  <i class="fas fa-heading"></i>
+                  Subject / Mada
+                </label>
+                <input type="text" id="email-subject" placeholder="Mada ya email">
+              </div>
+              <div class="form-group full-width">
+                <label for="email-body">
+                  <i class="fas fa-align-left"></i>
+                  Content / Maandishi
+                </label>
+                <textarea id="email-body" placeholder="Andika ujumbe wako hapa..." rows="3"></textarea>
+              </div>
+            </div>
+
+            <div id="form-phone" class="qr-form-type hidden">
+              <div class="form-group full-width">
+                <label for="phone-number">
+                  <i class="fas fa-phone"></i>
+                  Namba ya Simu <span class="required">*</span>
+                </label>
+                <input type="tel" id="phone-number" placeholder="+255 123 456 789">
+                <p class="form-hint"><i class="fas fa-info-circle"></i> Weka namba kwa format ya kimataifa (+255...)</p>
+              </div>
+            </div>
+
+            <div id="form-sms" class="qr-form-type hidden">
+              <div class="form-group">
+                <label for="sms-number">
+                  <i class="fas fa-phone"></i>
+                  Namba ya Simu <span class="required">*</span>
+                </label>
+                <input type="tel" id="sms-number" placeholder="+255 123 456 789">
+              </div>
+              <div class="form-group full-width">
+                <label for="sms-message">
+                  <i class="fas fa-comment"></i>
+                  Ujumbe wa SMS
+                </label>
+                <textarea id="sms-message" placeholder="Andika ujumbe wako..." rows="2"></textarea>
+              </div>
+            </div>
+
+            <div id="form-geo" class="qr-form-type hidden">
+              <div class="geo-coordinates">
+                <div class="form-group">
+                  <label for="geo-lat">
+                    <i class="fas fa-location-arrow"></i>
+                    Latitude <span class="required">*</span>
+                  </label>
+                  <input type="number" id="geo-lat" step="any" placeholder="-6.7924" value="-6.7924">
+                </div>
+                <div class="form-group">
+                  <label for="geo-lng">
+                    <i class="fas fa-location-arrow"></i>
+                    Longitude <span class="required">*</span>
+                  </label>
+                  <input type="number" id="geo-lng" step="any" placeholder="39.2083" value="39.2083">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="geo-label">
+                  <i class="fas fa-tag"></i>
+                  Label / Jina la Mahali
+                </label>
+                <input type="text" id="geo-label" placeholder="Dar es Salaam, Tanzania">
+              </div>
+              <p class="form-hint">
+                <i class="fas fa-info-circle"></i> 
+                <a href="https://www.latlong.net/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary); text-decoration: none;">
+                  Tafuta kuratibu hapa
+                </a>
+              </p>
+            </div>
+
+            <div id="form-vcard" class="qr-form-type hidden">
+              <div class="vcard-form-grid">
+                <div class="form-group">
+                  <label for="vcard-fn">
+                    <i class="fas fa-user"></i>
+                    Jina Kamili <span class="required">*</span>
+                  </label>
+                  <input type="text" id="vcard-fn" placeholder="Juma Mwalimu">
+                </div>
+                <div class="form-group">
+                  <label for="vcard-org">
+                    <i class="fas fa-building"></i>
+                    Shirika / Kampuni
+                  </label>
+                  <input type="text" id="vcard-org" placeholder="Kampuni Yangu">
+                </div>
+                <div class="form-group">
+                  <label for="vcard-title">
+                    <i class="fas fa-briefcase"></i>
+                    Cheo / Kazi
+                  </label>
+                  <input type="text" id="vcard-title" placeholder="Meneja">
+                </div>
+                <div class="form-group">
+                  <label for="vcard-tel">
+                    <i class="fas fa-phone"></i>
+                    Simu
+                  </label>
+                  <input type="tel" id="vcard-tel" placeholder="+255 123 456 789">
+                </div>
+                <div class="form-group">
+                  <label for="vcard-email">
+                    <i class="fas fa-envelope"></i>
+                    Email
+                  </label>
+                  <input type="email" id="vcard-email" placeholder="juma@example.com">
+                </div>
+                <div class="form-group">
+                  <label for="vcard-url">
+                    <i class="fas fa-globe"></i>
+                    Website
+                  </label>
+                  <input type="url" id="vcard-url" placeholder="https://example.com">
+                </div>
+              </div>
+              <div class="form-group full-width">
+                <label for="vcard-addr">
+                  <i class="fas fa-map-marker-alt"></i>
+                  Anwani Kamili
+                </label>
+                <textarea id="vcard-addr" placeholder="S.L.P 12345, Dar es Salaam, Tanzania" rows="2"></textarea>
+              </div>
+            </div>
+
+            <div id="form-isbn" class="qr-form-type hidden">
+              <div class="form-group full-width">
+                <label for="isbn-number">
+                  <i class="fas fa-book"></i>
+                  Namba ya ISBN <span class="required">*</span>
+                </label>
+                <input type="text" id="isbn-number" placeholder="978-0-123456-78-9" maxlength="17">
+                <div class="isbn-validator" id="isbn-validator" style="display: none;">
+                  <i class="fas fa-circle"></i>
+                  <span>Ingiza ISBN-10 au ISBN-13</span>
+                </div>
+                <p class="form-hint">
+                  <i class="fas fa-info-circle"></i> 
+                  ISBN inaweza kuwa na alama za (-) au nafasi
+                </p>
+              </div>
+            </div>
+
+            <div id="form-image" class="qr-form-type hidden">
+              <div class="form-group full-width">
+                <label>
+                  <i class="fas fa-image"></i>
+                  Picha ya Kuweka Kwenye QR
+                </label>
+                <div class="image-upload-area" id="imageUploadArea">
+                  <i class="fas fa-cloud-upload-alt"></i>
+                  <p><strong>Bonyeza au drag & drop</strong> picha hapa</p>
+                  <p class="text-sm opacity-50">PNG, JPG, SVG - Max 2MB</p>
+                  <input type="file" id="imageUpload" accept="image/*">
+                </div>
+                <div class="image-preview" id="imagePreview">
+                  <img id="imagePreviewImg" src="" alt="Preview">
+                  <div class="image-preview-controls">
+                    <button class="btn btn-sm btn-secondary" id="imageRemoveBtn">
+                      <i class="fas fa-trash"></i> Ondoa
+                    </button>
+                    <button class="btn btn-sm btn-secondary" id="imageReplaceBtn">
+                      <i class="fas fa-redo"></i> Badilisha
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="qr-image-text">
+                  <i class="fas fa-font"></i>
+                  Maandishi ya Ziada (Optional)
+                </label>
+                <input type="text" id="qr-image-text" placeholder="Text inayotakiwa kwenye QR">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-top: 1.5rem;">
+            <div class="form-group">
+              <label for="qr-foreground">
+                <i class="fas fa-palette"></i>
+                Rangi ya QR
+              </label>
+              <input type="color" id="qr-foreground" value="#000000">
+            </div>
+            <div class="form-group">
+              <label for="qr-background">
+                <i class="fas fa-fill"></i>
+                Background
+              </label>
+              <input type="color" id="qr-background" value="#ffffff">
+            </div>
+            <div class="form-group">
+              <label for="qr-size">
+                <i class="fas fa-ruler"></i>
+                Ukubwa: <span id="qrSizeValue">256</span>px
+              </label>
+              <input type="range" id="qr-size" min="128" max="512" step="32" value="256">
+            </div>
+            <div class="form-group">
+              <label for="qr-error">
+                <i class="fas fa-shield-alt"></i>
+                Error Correction
+              </label>
+              <select id="qr-error">
+                <option value="L">Low (7%)</option>
+                <option value="M" selected>Medium (15%)</option>
+                <option value="Q">Quartile (25%)</option>
+                <option value="H">High (30%)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn" id="generateQRBtn">
+              <i class="fas fa-magic"></i> Zalisha QR Code
+            </button>
+            <button class="btn btn-secondary" id="downloadQRBtn">
+              <i class="fas fa-download"></i> Pakua PNG
+            </button>
+            <button class="btn btn-secondary" id="copyQRBtn">
+              <i class="fas fa-copy"></i> Copy Data
+            </button>
+          </div>
+
+          <div class="output-area">
+            <div id="qrcode-output">
+              <p class="output-placeholder">
+                <i class="fas fa-qrcode"></i>
+                QR Code itaonekana hapa baada ya kuzalisha
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <i class="fas fa-barcode"></i>
+            <div>
+              <h2 class="glass-card-title">Zalisha Barcode</h2>
+              <p class="glass-card-subtitle">Code128, EAN-13, UPC, ISBN, na zaidi</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="barcode-type">
+                <i class="fas fa-list"></i>
+                Aina ya Barcode
+              </label>
+              <div class="select-wrapper">
+                <select id="barcode-type">
+                  <option value="code128">Code 128 (General)</option>
+                  <option value="ean13">EAN-13 (Products)</option>
+                  <option value="ean8">EAN-8 (Small Products)</option>
+                  <option value="upc">UPC-A (US Products)</option>
+                  <option value="codabar">Codabar (Libraries)</option>
+                  <option value="itf14">ITF-14 (Shipping)</option>
+                  <option value="msi">MSI (Inventory)</option>
+                  <option value="pharmacode">Pharmacode (Meds)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="barcode-input">
+                <i class="fas fa-keyboard"></i>
+                Namba / ID / Data <span class="required">*</span>
+              </label>
+              <input type="text" id="barcode-input" placeholder="123456789012" value="123456789012">
+              <p class="form-hint" id="barcode-hint">
+                <i class="fas fa-info-circle"></i> 
+                EAN-13: namba 12-13, Code128: yoyote
+              </p>
+            </div>
+            <div class="form-group">
+              <label for="barcode-color">
+                <i class="fas fa-palette"></i>
+                Rangi ya Mistari
+              </label>
+              <input type="color" id="barcode-color" value="#000000">
+            </div>
+            <div class="form-group">
+              <label for="barcode-bg">
+                <i class="fas fa-fill"></i>
+                Background
+              </label>
+              <input type="color" id="barcode-bg" value="#ffffff">
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn" id="generateBarcodeBtn">
+              <i class="fas fa-magic"></i> Zalisha Barcode
+            </button>
+            <button class="btn btn-secondary" id="downloadBarcodeBtn">
+              <i class="fas fa-download"></i> Pakua PNG
+            </button>
+            <button class="btn btn-secondary" id="copyBarcodeBtn">
+              <i class="fas fa-copy"></i> Copy Data
+            </button>
+          </div>
+
+          <div class="output-area">
+            <div id="barcode-output">
+              <p class="output-placeholder">
+                <i class="fas fa-barcode"></i>
+                Barcode itaonekana hapa baada ya kuzalisha
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Business Card & ID Section -->
+      <section id="cards" class="tab-content" role="tabpanel" aria-labelledby="tab-cards">
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <i class="fas fa-id-card-alt"></i>
+            <div>
+              <h2 class="glass-card-title">Business Card & ID Generator</h2>
+              <p class="glass-card-subtitle">Tengeneza kadi za biashara, vitambulisho na picha za passport</p>
+            </div>
+          </div>
+
+          <div class="card-type-selector">
+            <div class="card-type-option active" data-card-type="business">
+              <i class="fas fa-briefcase"></i>
+              <h4>Business Card</h4>
+              <p>Kadi ya biashara yenye taarifa za mawasiliano</p>
+            </div>
+            <div class="card-type-option" data-card-type="id">
+              <i class="fas fa-id-badge"></i>
+              <h4>ID Card</h4>
+              <p>Kadi ya kitambulisho na picha</p>
+            </div>
+            <div class="card-type-option" data-card-type="passport">
+              <i class="fas fa-passport"></i>
+              <h4>Passport Photo</h4>
+              <p>Picha ya hali ya juu kwa ajili ya vitambulisho</p>
+            </div>
+          </div>
+
+          <!-- Business Card Form -->
+          <div id="card-form-business" class="card-form">
+            <!-- Orientation Toggle -->
+            <div class="form-group full-width">
+              <label><i class="fas fa-expand"></i> Mpangilio wa Kadi</label>
+              <div class="orientation-toggle">
+                <button class="orientation-btn active" data-orient="landscape">
+                  <i class="fas fa-arrows-alt-h"></i> Landscape
+                </button>
+                <button class="orientation-btn" data-orient="portrait">
+                  <i class="fas fa-arrows-alt-v"></i> Portrait
+                </button>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="bc-name">
+                  <i class="fas fa-user"></i>
+                  Jina Kamili <span class="required">*</span>
+                </label>
+                <input type="text" id="bc-name" placeholder="Juma Mwalimu Juma" value="Juma Mwalimu Juma">
+              </div>
+              <div class="form-group">
+                <label for="bc-title">
+                  <i class="fas fa-star"></i>
+                  Cheo / Title <span class="required">*</span>
+                </label>
+                <input type="text" id="bc-title" placeholder="Mkurugenzi Mtendaji" value="Mkurugenzi Mtendaji">
+              </div>
+              <div class="form-group">
+                <label for="bc-company">
+                  <i class="fas fa-building"></i>
+                  Kampuni / Shirika <span class="required">*</span>
+                </label>
+                <input type="text" id="bc-company" placeholder="Tech Solutions Tanzania Ltd" value="Tech Solutions Tanzania Ltd">
+              </div>
+              <div class="form-group">
+                <label for="bc-phone">
+                  <i class="fas fa-phone"></i>
+                  Simu
+                </label>
+                <input type="tel" id="bc-phone" placeholder="+255 712 345 678" value="+255 712 345 678">
+              </div>
+              <div class="form-group">
+                <label for="bc-email">
+                  <i class="fas fa-envelope"></i>
+                  Email
+                </label>
+                <input type="email" id="bc-email" placeholder="juma@techsolutions.co.tz" value="juma@techsolutions.co.tz">
+              </div>
+              <div class="form-group">
+                <label for="bc-website">
+                  <i class="fas fa-globe"></i>
+                  Tovuti
+                </label>
+                <input type="url" id="bc-website" placeholder="www.techsolutions.co.tz" value="www.techsolutions.co.tz">
+              </div>
+              <div class="form-group full-width">
+                <label for="bc-address">
+                  <i class="fas fa-map-marker-alt"></i>
+                  Anwani
+                </label>
+                <textarea id="bc-address" placeholder="Posta, Dar es Salaam, Tanzania" rows="2">Posta, Dar es Salaam, Tanzania</textarea>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <i class="fas fa-image"></i>
+                  Logo ya Kampuni
+                </label>
+                <div class="image-upload-area" id="bcLogoUploadArea" style="padding: 1rem;">
+                  <i class="fas fa-cloud-upload-alt" style="font-size: 1.5rem;"></i>
+                  <p>Bonyeza kuchagua logo</p>
+                  <input type="file" id="bcLogoUpload" accept="image/*">
+                </div>
+                <div class="image-preview" id="bcLogoPreview" style="display: none;">
+                  <img id="bcLogoPreviewImg" src="" alt="Logo" style="max-height: 80px;">
+                  <div class="image-preview-controls">
+                    <button class="btn btn-sm btn-secondary" onclick="removeBCLogo()">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="bc-color">
+                  <i class="fas fa-palette"></i>
+                  Rangi ya Kadi
+                </label>
+                <input type="color" id="bc-color" value="#667eea">
+              </div>
+            </div>
+
+            <div class="btn-group">
+              <button class="btn" onclick="generateBusinessCard()">
+                <i class="fas fa-sync"></i> Refresh Kadi
+              </button>
+              <button class="btn btn-secondary" onclick="downloadCard('business')">
+                <i class="fas fa-download"></i> Pakua Kadi
+              </button>
+              <button class="btn btn-secondary" onclick="printCard('business')">
+                <i class="fas fa-print"></i> Chapisha
+              </button>
+            </div>
+
+            <div class="card-preview-container">
+              <div class="business-card-preview" id="businessCardPreview">
+                <div class="bc-header">
+                  <div class="business-card-logo" id="bcLogoDisplay">
+                    <i class="fas fa-building"></i>
+                  </div>
+                  <div class="bc-text-info">
+                    <div class="business-card-name" id="bcDisplayName">Juma Mwalimu Juma</div>
+                    <div class="business-card-title" id="bcDisplayTitle">Mkurugenzi Mtendaji</div>
+                    <div class="business-card-company" id="bcDisplayCompany">TECH SOLUTIONS TANZANIA LTD</div>
+                  </div>
+                </div>
+                <div class="business-card-contact">
+                  <div class="business-card-contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span id="bcDisplayPhone">+255 712 345 678</span>
+                  </div>
+                  <div class="business-card-contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span id="bcDisplayEmail">juma@techsolutions.co.tz</span>
+                  </div>
+                  <div class="business-card-contact-item">
+                    <i class="fas fa-globe"></i>
+                    <span id="bcDisplayWebsite">www.techsolutions.co.tz</span>
+                  </div>
+                  <div class="business-card-contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="bcDisplayAddress">Posta, Dar es Salaam, Tanzania</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Business Card QR Preview -->
+              <div class="bc-qr-section">
+                <h4 style="margin-bottom: 1rem; color: var(--text-primary);">
+                  <i class="fas fa-qrcode"></i> QR Code ya Mawasiliano
+                </h4>
+                <div class="bc-qr-preview" id="bcQRPreview">
+                  <p style="color: var(--text-muted); font-size: 0.85rem;">
+                    QR itaonekana hapa
+                  </p>
+                </div>
+                <p class="form-hint" style="margin-bottom: 1rem;">
+                  <i class="fas fa-info-circle"></i> Scan kuhifadhi mawasiliano
+                </p>
+                <button class="btn btn-sm btn-secondary" onclick="downloadBCQR()">
+                  <i class="fas fa-download"></i> Pakua QR Code
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ID Card Form -->
+          <div id="card-form-id" class="card-form hidden">
+            <!-- Company Details Section -->
+            <div class="glass-card" style="margin-bottom: 1.5rem; padding: 1rem;">
+              <h4 style="margin-bottom: 1rem; color: var(--accent-primary);">
+                <i class="fas fa-building"></i> Taarifa za Kampuni / Shirika
+              </h4>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="id-company-name">
+                    <i class="fas fa-building"></i>
+                    Jina la Kampuni <span class="required">*</span>
+                  </label>
+                  <input type="text" id="id-company-name" placeholder="Tech Solutions Ltd" value="Tech Solutions Ltd">
+                </div>
+                <div class="form-group">
+                  <label for="id-company-dept">
+                    <i class="fas fa-sitemap"></i>
+                    Idara / Department
+                  </label>
+                  <input type="text" id="id-company-dept" placeholder="Human Resources" value="Human Resources">
+                </div>
+                <div class="form-group full-width">
+                  <label>
+                    <i class="fas fa-image"></i>
+                    Logo ya Kampuni
+                  </label>
+                  <div class="image-upload-area" id="idCompanyLogoArea" style="padding: 1rem;">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 1.5rem;"></i>
+                    <p>Bonyeza kuchagua logo</p>
+                    <input type="file" id="idCompanyLogoUpload" accept="image/*">
+                  </div>
+                  <div class="image-preview" id="idCompanyLogoPreview" style="display: none;">
+                    <img id="idCompanyLogoImg" src="" alt="Company Logo" style="max-height: 80px;">
+                    <div class="image-preview-controls">
+                      <button class="btn btn-sm btn-secondary" onclick="removeIDCompanyLogo()">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="id-fullname">
+                  <i class="fas fa-user"></i>
+                  Jina Kamili <span class="required">*</span>
+                </label>
+                <input type="text" id="id-fullname" placeholder="Juma Mwalimu Juma" value="Juma Mwalimu Juma">
+              </div>
+              <div class="form-group">
+                <label for="id-number">
+                  <i class="fas fa-hashtag"></i>
+                  Namba ya ID <span class="required">*</span>
+                </label>
+                <input type="text" id="id-number" placeholder="TZN-123456789" value="TZN-123456789">
+              </div>
+              <div class="form-group">
+                <label for="id-dob">
+                  <i class="fas fa-calendar"></i>
+                  Tarehe ya Kuzaliwa <span class="required">*</span>
+                </label>
+                <input type="date" id="id-dob" value="1990-01-15">
+              </div>
+              <div class="form-group">
+                <label for="id-gender">
+                  <i class="fas fa-venus-mars"></i>
+                  Jinsia
+                </label>
+                <select id="id-gender">
+                  <option value="Mwanaume">Mwanaume</option>
+                  <option value="Mwanamke">Mwanamke</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="id-position">
+                  <i class="fas fa-id-badge"></i>
+                  Cheo / Nafasi <span class="required">*</span>
+                </label>
+                <input type="text" id="id-position" placeholder="Mfanyakazi" value="Mfanyakazi">
+              </div>
+              <div class="form-group">
+                <label for="id-issue-date">
+                  <i class="fas fa-calendar-check"></i>
+                  Tarehe ya Kutolewa
+                </label>
+                <input type="date" id="id-issue-date" value="2024-01-01">
+              </div>
+              <div class="form-group full-width">
+                <label>
+                  <i class="fas fa-camera"></i>
+                  Picha ya Mtu <span class="required">*</span>
+                </label>
+                <div class="image-upload-area" id="idPhotoUploadArea">
+                  <i class="fas fa-user-circle"></i>
+                  <p><strong>Bonyeza kuchagua picha</strong></p>
+                  <p class="text-sm opacity-50">Picha ya pasipoti au uso pekee</p>
+                  <input type="file" id="idPhotoUpload" accept="image/*">
+                </div>
+                <div class="image-preview" id="idPhotoPreview" style="display: none;">
+                  <img id="idPhotoPreviewImg" src="" alt="ID Photo">
+                  <div class="image-preview-controls">
+                    <button class="btn btn-sm btn-secondary" onclick="removeIDPhoto()">
+                      <i class="fas fa-trash"></i> Ondoa
+                    </button>
+                    <button class="btn btn-sm btn-secondary" onclick="document.getElementById('idPhotoUpload').click()">
+                      <i class="fas fa-redo"></i> Badilisha
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Signature Section -->
+              <div class="form-group full-width">
+                <label for="id-signature-text">
+                  <i class="fas fa-signature"></i>
+                  Saini (Signature)
+                </label>
+                <input type="text" id="id-signature-text" placeholder="Andika jina lako kama saini" value="J. M. Juma">
+                <p class="form-hint">
+                  <i class="fas fa-info-circle"></i> Andika jina lako kama itakavyoonekana kama saini
+                </p>
+              </div>
+            </div>
+
+            <div class="btn-group">
+              <button class="btn" onclick="generateIDCard()">
+                <i class="fas fa-sync"></i> Refresh ID Card
+              </button>
+              <button class="btn btn-secondary" onclick="downloadCard('id')">
+                <i class="fas fa-download"></i> Pakua ID
+              </button>
+              <button class="btn btn-secondary" onclick="printCard('id')">
+                <i class="fas fa-print"></i> Chapisha
+              </button>
+            </div>
+
+            <div class="card-preview-container">
+              <div class="id-card-preview" id="idCardPreview">
+                <div class="id-card-header-company">
+                  <div class="id-company-logo" id="idCompanyLogoDisplay">
+                    <i class="fas fa-building"></i>
+                  </div>
+                  <div class="id-company-name" id="idDisplayCompanyName">Tech Solutions Ltd</div>
+                  <div class="id-company-dept" id="idDisplayCompanyDept">Human Resources</div>
+                </div>
+                <div class="id-card-body">
+                  <div class="id-card-photo-section">
+                    <div class="id-card-photo" id="idPhotoDisplay">
+                      <i class="fas fa-user id-card-photo-placeholder"></i>
+                    </div>
+                    <div class="id-card-signature" id="idDisplaySignature">J. M. Juma</div>
+                    <div class="id-signature-label">Saini</div>
+                  </div>
+                  <div class="id-card-info-section">
+                    <div class="id-card-title">Kitambulisho</div>
+                    <div class="id-card-details">
+                      <div class="id-card-row">
+                        <span class="id-card-label">Jina:</span>
+                        <span class="id-card-value" id="idDisplayName">Juma Mwalimu Juma</span>
+                      </div>
+                      <div class="id-card-row">
+                        <span class="id-card-label">ID No:</span>
+                        <span class="id-card-value" id="idDisplayNumber">TZN-123456789</span>
+                      </div>
+                      <div class="id-card-row">
+                        <span class="id-card-label">Tarehe ya Kuzaliwa:</span>
+                        <span class="id-card-value" id="idDisplayDOB">15/01/1990</span>
+                      </div>
+                      <div class="id-card-row">
+                        <span class="id-card-label">Jinsia:</span>
+                        <span class="id-card-value" id="idDisplayGender">Mwanaume</span>
+                      </div>
+                      <div class="id-card-row">
+                        <span class="id-card-label">Cheo:</span>
+                        <span class="id-card-value" id="idDisplayPosition">Mfanyakazi</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="id-card-footer">
+                  <div class="id-card-barcode">
+                    <svg id="id-barcode"></svg>
+                  </div>
+                  <div class="id-validity">
+                    <div>Issued: <span id="idDisplayIssueDate">01/01/2024</span></div>
+                    <div>Valid until: <span id="idDisplayExpiry">01/01/2026</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ID Card QR Section -->
+              <div class="bc-qr-section">
+                <h4 style="margin-bottom: 1rem; color: var(--text-primary);">
+                  <i class="fas fa-qrcode"></i> QR Code ya ID
+                </h4>
+                <div class="bc-qr-preview" id="idQRPreview">
+                  <p style="color: var(--text-muted); font-size: 0.85rem;">
+                    QR itaonekana hapa
+                  </p>
+                </div>
+                <p class="form-hint" style="margin-bottom: 1rem;">
+                  <i class="fas fa-info-circle"></i> Scan kuthibitisha uhalali
+                </p>
+                <button class="btn btn-sm btn-secondary" onclick="downloadIDQR()">
+                  <i class="fas fa-download"></i> Pakua QR Code
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Passport Photo Form -->
+          <div id="card-form-passport" class="card-form hidden">
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label>
+                  <i class="fas fa-camera"></i>
+                  Picha ya Pasipoti <span class="required">*</span>
+                </label>
+                <div class="image-upload-area" id="passportUploadArea">
+                  <i class="fas fa-portrait"></i>
+                  <p><strong>Bonyeza kuchagua picha</strong></p>
+                  <p class="text-sm opacity-50">Picha nzuri ya uso kwa background nyepesi</p>
+                  <input type="file" id="passportUpload" accept="image/*">
+                </div>
+                <div class="image-preview" id="passportPreview" style="display: none;">
+                  <img id="passportPreviewImg" src="" alt="Passport Photo">
+                  <div class="image-preview-controls">
+                    <button class="btn btn-sm btn-secondary" onclick="removePassportPhoto()">
+                      <i class="fas fa-trash"></i> Ondoa
+                    </button>
+                    <button class="btn btn-sm btn-secondary" onclick="document.getElementById('passportUpload').click()">
+                      <i class="fas fa-redo"></i> Badilisha
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="pp-name">
+                  <i class="fas fa-user"></i>
+                  Jina (La Chini ya Picha)
+                </label>
+                <input type="text" id="pp-name" placeholder="Juma Mwalimu Juma" value="Juma Mwalimu Juma">
+              </div>
+              <div class="form-group">
+                <label for="pp-id">
+                  <i class="fas fa-hashtag"></i>
+                  Namba ya Kitambulisho
+                </label>
+                <input type="text" id="pp-id" placeholder="TZN-123456789" value="TZN-123456789">
+              </div>
+              <div class="form-group">
+                <label for="pp-background">
+                  <i class="fas fa-fill"></i>
+                  Rangi ya Background
+                </label>
+                <select id="pp-background">
+                  <option value="blue">Blue (Kioo)</option>
+                  <option value="white">White (Nyeupe)</option>
+                  <option value="red">Red (Nyekundu)</option>
+                  <option value="green">Green (Kijani)</option>
+                  <option value="gray">Gray (Kijivu)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="btn-group">
+              <button class="btn" onclick="generatePassport()">
+                <i class="fas fa-magic"></i> Zalisha Passport
+              </button>
+              <button class="btn btn-secondary" onclick="downloadCard('passport')">
+                <i class="fas fa-download"></i> Pakua Picha
+              </button>
+              <button class="btn btn-secondary" onclick="printCard('passport')">
+                <i class="fas fa-print"></i> Chapisha
+              </button>
+            </div>
+
+            <div class="card-preview-container">
+              <div class="passport-preview" id="passportPreview">
+                <div class="passport-header">
+                  <h4>Passport Photo</h4>
+                </div>
+                <div class="passport-photo" id="passportPhotoDisplay">
+                  <i class="fas fa-user passport-photo-placeholder"></i>
+                </div>
+                <div class="passport-name" id="ppDisplayName">Juma Mwalimu Juma</div>
+                <div class="passport-id" id="ppDisplayID">TZN-123456789</div>
+                <div class="passport-stamp">
+                  <i class="fas fa-check-circle"></i><br>
+                  VALID
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scan" class="tab-content" role="tabpanel" aria-labelledby="tab-scan">
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <i class="fas fa-camera"></i>
+            <div>
+              <h2 class="glass-card-title">Scan Barcode / QR Code</h2>
+              <p class="glass-card-subtitle">Tumia camera au upload picha kusoma code</p>
+            </div>
+          </div>
+
+          <div class="scanner-container">
+            <div class="scan-controls">
+              <button class="btn" id="startCameraBtn">
+                <i class="fas fa-video"></i> Anza Camera
+              </button>
+              <button class="btn btn-secondary" id="stopCameraBtn" style="display:none;">
+                <i class="fas fa-stop"></i> Acha Camera
+              </button>
+              <div class="file-input-wrapper">
+                <button class="btn btn-secondary">
+                  <i class="fas fa-image"></i> Upload Picha
+                </button>
+                <input type="file" id="imageUploadScan" accept="image/*">
+              </div>
+            </div>
+
+            <div id="reader"></div>
+
+            <div id="scan-result">
+              <strong><i class="fas fa-check-circle"></i> Code Imesomwa:</strong>
+              <p id="scan-text"></p>
+            </div>
+
+            <p class="scan-hint">
+              <i class="fas fa-lightbulb"></i>
+              Hakikisha code iko wazi na mwanga wa kutosha. 
+              Kamera inahitaji ruhusa na HTTPS/localhost.
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <i class="fas fa-history"></i>
+            <h2 class="glass-card-title">Scan Zilizopita</h2>
+          </div>
+          <div id="scanHistoryList" class="history-list">
+            <p class="history-empty">
+              <i class="fas fa-qrcode"></i>
+              Hakuna scan zilizohifadhiwa bado
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="tab-content" role="tabpanel" aria-labelledby="tab-about">
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <i class="fas fa-info-circle"></i>
+            <h2 class="glass-card-title">Kuhusu CodeMaster Pro</h2>
+          </div>
+          
+          <div style="line-height: 1.8; color: var(--text-secondary);">
+            <p style="margin-bottom: 1rem;">
+              <strong>CodeMaster Pro</strong> ni mfumo wa kisasa wa kuzalisha na kusoma 
+              <strong>Barcode</strong>, <strong>QR Code</strong>, <strong>Business Cards</strong>, 
+              <strong>ID Cards</strong> na <strong>Passport Photos</strong> kwa urahisi na kasi.
+            </p>
+            
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 0.75rem; font-size: 1.1rem;">
+              ✨ Vipengele Vikuu
+            </h3>
+            <ul style="list-style: none; padding-left: 0;">
+              <li style="margin: 0.5rem 0; display: flex; align-items: flex-start; gap: 0.5rem;">
+                <i class="fas fa-check-circle" style="color: #22c55e; margin-top: 0.25rem;"></i>
+                <span>QR Code kwa aina 10+ za data (Text, URL, WiFi, Email, Phone, SMS, Geo, VCard, ISBN, Image)</span>
+              </li>
+              <li style="margin: 0.5rem 0; display: flex; align-items: flex-start; gap: 0.5rem;">
+                <i class="fas fa-check-circle" style="color: #22c55e; margin-top: 0.25rem;"></i>
+                <span>Barcode aina nyingi: Code128, EAN-13, EAN-8, UPC, Codabar, ITF-14, MSI, Pharmacode</span>
+              </li>
+              <li style="margin: 0.5rem 0; display: flex; align-items: flex-start; gap: 0.5rem;">
+                <i class="fas fa-check-circle" style="color: #22c55e; margin-top: 0.25rem;"></i>
+                <span>Business Card Generator yenye picha, portrait/landscape, na QR code</span>
+              </li>
+              <li style="margin: 0.5rem 0; display: flex; align-items: flex-start; gap: 0.5rem;">
+                <i class="fas fa-check-circle" style="color: #22c55e; margin-top: 0.25rem;"></i>
+                <span>ID Card Generator na taarifa za kampuni, barcode, saini, na QR code</span>
+              </li>
+              <li style="margin: 0.5rem 0; display: flex; align-items: flex-start; gap: 0.5rem;">
+                <i class="fas fa-check-circle" style="color: #22c55e; margin-top: 0.25rem;"></i>
+                <span>Passport Photo Creator na background mbalimbali</span>
+              </li>
+              <li style="margin: 0.5rem 0; display: flex; align-items: flex-start; gap: 0.5rem;">
+                <i class="fas fa-check-circle" style="color: #22c55e; margin-top: 0.25rem;"></i>
+                <span>Scan kutoka camera ya kifaa au upload ya picha</span>
+              </li>
+              <li style="margin: 0.5rem 0; display: flex; align-items: flex-start; gap: 0.5rem;">
+                <i class="fas fa-check-circle" style="color: #22c55e; margin-top: 0.25rem;"></i>
+                <span>Design ya Glassmorphism yenye dark/light mode na animations</span>
+              </li>
+              <li style="margin: 0.5rem 0; display: flex; align-items: flex-start; gap: 0.5rem;">
+                <i class="fas fa-check-circle" style="color: #22c55e; margin-top: 0.25rem;"></i>
+                <span>History ya codes zilizozalishwa na kusomwa</span>
+              </li>
+            </ul>
+
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 0.75rem; font-size: 1.1rem;">
+              🛠️ Libraries Zilizotumika
+            </h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+              <span style="background: var(--bg-input); padding: 0.375rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.85rem;">
+                <i class="fas fa-code"></i> JsBarcode
+              </span>
+              <span style="background: var(--bg-input); padding: 0.375rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.85rem;">
+                <i class="fas fa-code"></i> QRCode.js
+              </span>
+              <span style="background: var(--bg-input); padding: 0.375rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.85rem;">
+                <i class="fas fa-code"></i> html5-qrcode
+              </span>
+              <span style="background: var(--bg-input); padding: 0.375rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.85rem;">
+                <i class="fas fa-code"></i> html2canvas
+              </span>
+              <span style="background: var(--bg-input); padding: 0.375rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.85rem;">
+                <i class="fas fa-palette"></i> Font Awesome 6
+              </span>
+              <span style="background: var(--bg-input); padding: 0.375rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.85rem;">
+                <i class="fas fa-font"></i> Google Fonts (Poppins)
+              </span>
+            </div>
+
+            <h3 style="color: var(--text-primary); margin: 1.5rem 0 0.75rem; font-size: 1.1rem;">
+              ⚠️ Maelezo Muhimu
+            </h3>
+            <div style="background: rgba(245, 158, 11, 0.1); border-left: 4px solid #f59e0b; padding: 1rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 1rem 0;">
+              <p style="margin: 0; font-size: 0.9rem;">
+                <i class="fas fa-exclamation-triangle" style="color: #f59e0b; margin-right: 0.5rem;"></i>
+                <strong>Kamera:</strong> Inahitaji <code>HTTPS</code> au <code>localhost</code> kufanya kazi. 
+                Ruhusa ya kamera itaombwa na browser yako.
+              </p>
+            </div>
+
+            <div style="background: rgba(59, 130, 246, 0.1); border-left: 4px solid #3b82f6; padding: 1rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;">
+              <p style="margin: 0; font-size: 0.9rem;">
+                <i class="fas fa-lightbulb" style="color: #3b82f6; margin-right: 0.5rem;"></i>
+                <strong>Tips:</strong> Kwa matokeo bora ya Business Cards na ID Cards, tumia picha za hali ya juu 
+                na background nyepesi. Hakikisha taarifa zote ni sahihi kabla ya kuchapisha.
+              </p>
+            </div>
+
+            <p style="margin-top: 2rem; padding-top: 1rem; border-top: var(--border-glass); font-size: 0.85rem; opacity: 0.8;">
+              <i class="fas fa-copyright"></i> CodeMaster Pro v2.2.0 | 
+              Imetengenezwa kwa <i class="fas fa-heart" style="color: #ef4444;"></i> kwa ajili ya watumiaji wa Kiswahili
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem; position: relative; z-index: 1;">
+      <p>
+        <i class="fas fa-code"></i> CodeMaster Pro &copy; <span id="currentYear"></span> | 
+        Imetengenezwa kwa Glassmorphism Design
+      </p>
+    </footer>
+
+  </div>
+
+  <div class="history-panel" id="historyPanel">
+    <div class="history-header">
+      <h3><i class="fas fa-history"></i> History</h3>
+      <button class="history-close" id="historyClose" aria-label="Close">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <div class="history-list" id="historyList">
+      <p class="history-empty">
+        <i class="fas fa-inbox"></i>
+        Bado hujazalisha code yoyote
+      </p>
+    </div>
+    
+    <div class="history-actions">
+      <button class="btn btn-secondary" id="clearHistoryBtn">
+        <i class="fas fa-trash"></i> Futa Yote
+      </button>
+      <button class="btn btn-secondary" id="exportHistoryBtn">
+        <i class="fas fa-download"></i> Export
+      </button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- html2canvas for card downloads -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <script>
+    const AppConfig = {
+      version: '2.2.0',
+      appName: 'CodeMaster Pro',
+      storageKeys: {
+        theme: 'codemaster_theme',
+        history: 'codemaster_history',
+        settings: 'codemaster_settings'
+      },
+      maxHistoryItems: 50,
+      toastDuration: 3500,
+      qrFormats: {
+        text: 'text',
+        url: 'url',
+        wifi: 'wifi',
+        email: 'email',
+        phone: 'phone',
+        sms: 'sms',
+        geo: 'geo',
+        vcard: 'vcard',
+        isbn: 'isbn',
+        image: 'image'
+      },
+      barcodeFormats: {
+        code128: 'CODE128',
+        ean13: 'EAN13',
+        ean8: 'EAN8',
+        upc: 'UPC',
+        codabar: 'codabar',
+        itf14: 'ITF14',
+        msi: 'MSI',
+        pharmacode: 'pharmacode'
+      }
+    };
+
+    const AppState = {
+      currentQRType: 'text',
+      currentBarcodeType: 'code128',
+      currentCardType: 'business',
+      bcOrientation: 'landscape',
+      isCameraRunning: false,
+      html5QrCode: null,
+      generatedQRData: null,
+      generatedBarcodeData: null,
+      uploadedImage: null,
+      bcLogoImage: null,
+      idPhotoImage: null,
+      idCompanyLogo: null,
+      passportImage: null,
+      history: [],
+      settings: {
+        autoSaveHistory: true,
+        defaultErrorCorrection: 'M',
+        defaultQRSize: 256
+      }
+    };
+
+    const DOM = {};
+
+    function showToast(message, type = 'info', title = null) {
+      if (!DOM.toastContainer) return;
+      
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      
+      const icons = {
+        success: 'fa-check-circle',
+        error: 'fa-exclamation-circle',
+        info: 'fa-info-circle',
+        warning: 'fa-exclamation-triangle'
+      };
+      
+      toast.innerHTML = `
+        <div class="toast-icon">
+          <i class="fas ${icons[type] || icons.info}"></i>
+        </div>
+        <div class="toast-content">
+          ${title ? `<div class="toast-title">${title}</div>` : ''}
+          <div class="toast-message">${message}</div>
+        </div>
+        <button class="toast-close" aria-label="Close">
+          <i class="fas fa-times"></i>
+        </button>
+      `;
+      
+      DOM.toastContainer.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 300);
+      }, AppConfig.toastDuration);
+      
+      toast.querySelector('.toast-close').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 300);
+      });
+      
+      requestAnimationFrame(() => toast.classList.add('show'));
+    }
+
+    function debounce(func, wait) {
+      let timeout;
+      return function executedFunction(...args) {
+        const later = () => {
+          clearTimeout(timeout);
+          func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+      };
+    }
+
+    function formatDate(date) {
+      const d = new Date(date);
+      const now = new Date();
+      const diff = now - d;
+      
+      if (d.toDateString() === now.toDateString()) {
+        return d.toLocaleTimeString('sw-TZ', { hour: '2-digit', minute: '2-digit' });
+      }
+      
+      if (diff < 7 * 24 * 60 * 60 * 1000) {
+        return d.toLocaleDateString('sw-TZ', { weekday: 'short' });
+      }
+      
+      return d.toLocaleDateString('sw-TZ', { day: '2-digit', month: 'short' });
+    }
+
+    function generateId() {
+      return Date.now().toString(36) + Math.random().toString(36).substr(2);
+    }
+
+    async function copyToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Imenakiliwa kwenye clipboard!', 'success');
+        return true;
+      } catch (err) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('Imenakiliwa!', 'success');
+        return true;
+      }
+    }
+
+    function downloadAsPNG(element, filename = 'code') {
+      const canvas = element.querySelector('canvas');
+      const img = element.querySelector('img');
+      
+      if (canvas) {
+        const link = document.createElement('a');
+        link.download = `${filename}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast(`${filename} imepakuliwa!`, 'success');
+      } else if (img && img.src) {
+        const link = document.createElement('a');
+        link.download = `${filename}.png`;
+        link.href = img.src;
+        link.click();
+        showToast(`${filename} imepakuliwa!`, 'success');
+      } else {
+        showToast('Hakuna code ya kupakua', 'error');
+      }
+    }
+
+    function saveToHistory(item) {
+      if (!AppState.settings.autoSaveHistory) return;
+      
+      const historyItem = {
+        id: generateId(),
+        type: item.type,
+        data: item.data,
+        format: item.format,
+        timestamp: new Date().toISOString(),
+        preview: item.preview || null,
+        scanned: item.scanned || false
+      };
+      
+      const stored = localStorage.getItem(AppConfig.storageKeys.history);
+      AppState.history = stored ? JSON.parse(stored) : [];
+      
+      AppState.history.unshift(historyItem);
+      
+      if (AppState.history.length > AppConfig.maxHistoryItems) {
+        AppState.history = AppState.history.slice(0, AppConfig.maxHistoryItems);
+      }
+      
+      localStorage.setItem(AppConfig.storageKeys.history, JSON.stringify(AppState.history));
+      renderHistoryList();
+    }
+
+    function renderHistoryList() {
+      const renderList = (container, items, isPanel = false) => {
+        if (!container) return;
+        
+        if (items.length === 0) {
+          container.innerHTML = `
+            <p class="history-empty">
+              <i class="fas ${isPanel ? 'fa-inbox' : 'fa-qrcode'}"></i>
+              ${isPanel ? 'Bado hujazalisha code yoyote' : 'Hakuna scan zilizohifadhiwa'}
+            </p>
+          `;
+          return;
+        }
+        
+        container.innerHTML = items.slice(0, isPanel ? AppConfig.maxHistoryItems : 10).map(item => {
+          const icon = getHistoryIcon(item.type, item.scanned);
+          const title = getHistoryTitle(item);
+          const meta = `${formatDate(item.timestamp)} • ${item.format || item.type}`;
+          
+          return `
+            <div class="history-item" data-id="${item.id}" tabindex="0">
+              <div class="history-item-icon">
+                <i class="fas ${icon}"></i>
+              </div>
+              <div class="history-item-content">
+                <div class="history-item-title">${escapeHtml(title)}</div>
+                <div class="history-item-meta">${meta}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        
+        container.querySelectorAll('.history-item').forEach(el => {
+          el.addEventListener('click', () => {
+            const id = el.dataset.id;
+            const item = AppState.history.find(h => h.id === id);
+            if (item) loadHistoryItem(item);
+          });
+          
+          el.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              el.click();
+            }
+          });
+        });
+      };
+      
+      const scannedItems = AppState.history.filter(h => h.scanned);
+      renderList(DOM.historyList, AppState.history, true);
+      renderList(DOM.scanHistoryList, scannedItems, false);
+    }
+
+    function getHistoryIcon(type, isScanned) {
+      if (isScanned) return 'fa-camera';
+      const icons = {
+        qr: 'fa-qrcode',
+        barcode: 'fa-barcode',
+        text: 'fa-font',
+        url: 'fa-link',
+        wifi: 'fa-wifi',
+        email: 'fa-envelope',
+        phone: 'fa-phone',
+        sms: 'fa-comment',
+        geo: 'fa-map-marker-alt',
+        vcard: 'fa-address-card',
+        isbn: 'fa-book',
+        image: 'fa-image'
+      };
+      return icons[type] || icons.qr;
+    }
+
+    function getHistoryTitle(item) {
+      if (item.scanned) return 'Scanned: ' + (item.data?.substring(0, 30) || 'Code');
+      
+      switch(item.type) {
+        case 'qr':
+          if (item.format === 'wifi') return `WiFi: ${item.data?.ssid || 'Network'}`;
+          if (item.format === 'email') return `Email: ${item.data?.to || 'Message'}`;
+          if (item.format === 'vcard') return `Contact: ${item.data?.fn || 'VCard'}`;
+          return typeof item.data === 'string' ? item.data.substring(0, 25) : 'QR Code';
+        case 'barcode':
+          return `${item.format}: ${typeof item.data === 'string' ? item.data.substring(0, 20) : 'Code'}`;
+        default:
+          return typeof item.data === 'string' ? item.data.substring(0, 30) : 'Code';
+      }
+    }
+
+    function loadHistoryItem(item) {
+      if (item.scanned) {
+        if (DOM.scanText) DOM.scanText.textContent = typeof item.data === 'string' ? item.data : JSON.stringify(item.data);
+        if (DOM.scanResult) DOM.scanResult.classList.add('show');
+        showToast('Code imewekwa kwenye matokeo', 'info');
+        return;
+      }
+      
+      document.querySelector('[data-tab="generate"]').click();
+      
+      if (item.type === 'qr') {
+        if (AppConfig.qrFormats[item.format]) {
+          selectQRType(item.format);
+        }
+        
+        switch(item.format) {
+          case 'text':
+            if (DOM.qrText && item.data) DOM.qrText.value = item.data;
+            break;
+          case 'url':
+            if (DOM.qrUrl && item.data) DOM.qrUrl.value = item.data;
+            break;
+          case 'wifi':
+            if (DOM.wifiSSID && item.data?.ssid) DOM.wifiSSID.value = item.data.ssid;
+            if (DOM.wifiPassword && item.data?.password) DOM.wifiPassword.value = item.data.password;
+            break;
+          case 'email':
+            if (DOM.emailTo && item.data?.to) DOM.emailTo.value = item.data.to;
+            if (DOM.emailSubject && item.data?.subject) DOM.emailSubject.value = item.data.subject;
+            if (DOM.emailBody && item.data?.body) DOM.emailBody.value = item.data.body;
+            break;
+          case 'phone':
+            if (DOM.phoneNumber && item.data) DOM.phoneNumber.value = item.data;
+            break;
+          case 'sms':
+            if (DOM.smsNumber && item.data?.number) DOM.smsNumber.value = item.data.number;
+            if (DOM.smsMessage && item.data?.message) DOM.smsMessage.value = item.data.message;
+            break;
+          case 'geo':
+            if (DOM.geoLat && item.data?.lat) DOM.geoLat.value = item.data.lat;
+            if (DOM.geoLng && item.data?.lng) DOM.geoLng.value = item.data.lng;
+            if (DOM.geoLabel && item.data?.label) DOM.geoLabel.value = item.data.label;
+            break;
+          case 'vcard':
+            if (DOM.vcardFN && item.data?.fn) DOM.vcardFN.value = item.data.fn;
+            if (DOM.vcardTel && item.data?.tel) DOM.vcardTel.value = item.data.tel;
+            if (DOM.vcardEmail && item.data?.email) DOM.vcardEmail.value = item.data.email;
+            break;
+          case 'isbn':
+            if (DOM.isbnNumber && item.data) DOM.isbnNumber.value = item.data;
+            break;
+        }
+        
+        setTimeout(() => generateQR(), 100);
+        showToast('Code imeingizwa kutoka history', 'success');
+        
+      } else if (item.type === 'barcode') {
+        if (DOM.barcodeType && item.format) DOM.barcodeType.value = item.format;
+        if (DOM.barcodeInput && item.data) DOM.barcodeInput.value = item.data;
+        setTimeout(() => generateBarcode(), 100);
+        showToast('Barcode imeingizwa kutoka history', 'success');
+      }
+      
+      closeHistoryPanel();
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function validateISBN(isbn) {
+      const clean = isbn.replace(/[-\s]/g, '');
+      
+      if (clean.length !== 10 && clean.length !== 13) {
+        return { valid: false, message: 'ISBN lazima iwe na tarakimu 10 au 13' };
+      }
+      
+      if (clean.length === 10) {
+        if (!/^\d{9}[\dXx]$/.test(clean)) {
+          return { valid: false, message: 'ISBN-10 lazima iwe na tarakimu 9 + X au namba' };
+        }
+      } else {
+        if (!/^\d{13}$/.test(clean)) {
+          return { valid: false, message: 'ISBN-13 lazima iwe na tarakimu 13' };
+        }
+      }
+      
+      return { valid: true, message: 'ISBN sahihi ✓' };
+    }
+
+    function generateWiFiQR(ssid, password, encryption, hidden) {
+      let wifi = `WIFI:T:${encryption};S:${ssid};`;
+      if (password) wifi += `P:${password};`;
+      if (hidden === 'true') wifi += 'H:true;';
+      wifi += ';';
+      return wifi;
+    }
+
+    function generateEmailQR(to, subject, body) {
+      let mailto = `mailto:${encodeURIComponent(to)}`;
+      const params = [];
+      if (subject) params.push(`subject=${encodeURIComponent(subject)}`);
+      if (body) params.push(`body=${encodeURIComponent(body)}`);
+      if (params.length) mailto += '?' + params.join('&');
+      return mailto;
+    }
+
+    function generateSMSQR(number, message) {
+      if (message) {
+        return `sms:${number}?body=${encodeURIComponent(message)}`;
+      }
+      return `sms:${number}`;
+    }
+
+    function generateGeoQR(lat, lng, label) {
+      const geo = `geo:${lat},${lng}`;
+      if (label) {
+        return `${geo}?q=${encodeURIComponent(label)}`;
+      }
+      return geo;
+    }
+
+    function generateVCardQR(data) {
+      let vcard = 'BEGIN:VCARD\nVERSION:3.0\n';
+      
+      if (data.fn) vcard += `FN:${data.fn}\nN:${data.fn}\n`;
+      if (data.org) vcard += `ORG:${data.org}\n`;
+      if (data.title) vcard += `TITLE:${data.title}\n`;
+      if (data.tel) vcard += `TEL;TYPE=CELL:${data.tel}\n`;
+      if (data.email) vcard += `EMAIL:${data.email}\n`;
+      if (data.url) vcard += `URL:${data.url}\n`;
+      if (data.addr) vcard += `ADR;TYPE=WORK:;;${data.addr};;;;\n`;
+      
+      vcard += 'END:VCARD';
+      return vcard;
+    }
+
+    function selectQRType(type) {
+      AppState.currentQRType = type;
+      
+      if (DOM.qrTypeGrid) {
+        DOM.qrTypeGrid.querySelectorAll('.qr-type-card').forEach(card => {
+          card.classList.toggle('active', card.dataset.type === type);
+        });
+      }
+      
+      if (DOM.qrFormTypes) {
+        DOM.qrFormTypes.forEach(form => {
+          form.classList.toggle('hidden', form.id !== `form-${type}`);
+        });
+      }
+    }
+
+    function getQRData() {
+      const type = AppState.currentQRType;
+      
+      switch(type) {
+        case 'text':
+          return DOM.qrText?.value?.trim() || '';
+          
+        case 'url':
+          let url = DOM.qrUrl?.value?.trim() || '';
+          if (url && !/^https?:\/\//i.test(url)) {
+            url = 'https://' + url;
+            if (DOM.qrUrl) DOM.qrUrl.value = url;
+          }
+          return url;
+          
+        case 'wifi':
+          const ssid = DOM.wifiSSID?.value?.trim() || '';
+          const password = DOM.wifiPassword?.value || '';
+          const encryption = document.querySelector('input[name="wifi-encryption"]:checked')?.value || 'WPA';
+          const hidden = DOM.wifiHidden?.value || 'false';
+          return {
+            ssid,
+            password,
+            encryption,
+            hidden,
+            qrString: generateWiFiQR(ssid, password, encryption, hidden)
+          };
+          
+        case 'email':
+          const to = DOM.emailTo?.value?.trim() || '';
+          const subject = DOM.emailSubject?.value?.trim() || '';
+          const body = DOM.emailBody?.value?.trim() || '';
+          return {
+            to,
+            subject,
+            body,
+            qrString: generateEmailQR(to, subject, body)
+          };
+          
+        case 'phone':
+          return DOM.phoneNumber?.value?.trim() || '';
+          
+        case 'sms':
+          const number = DOM.smsNumber?.value?.trim() || '';
+          const message = DOM.smsMessage?.value?.trim() || '';
+          return {
+            number,
+            message,
+            qrString: generateSMSQR(number, message)
+          };
+          
+        case 'geo':
+          const lat = DOM.geoLat?.value?.trim() || '';
+          const lng = DOM.geoLng?.value?.trim() || '';
+          const label = DOM.geoLabel?.value?.trim() || '';
+          return {
+            lat,
+            lng,
+            label,
+            qrString: generateGeoQR(lat, lng, label)
+          };
+          
+        case 'vcard':
+          return {
+            fn: DOM.vcardFN?.value?.trim() || '',
+            org: DOM.vcardOrg?.value?.trim() || '',
+            title: DOM.vcardTitle?.value?.trim() || '',
+            tel: DOM.vcardTel?.value?.trim() || '',
+            email: DOM.vcardEmail?.value?.trim() || '',
+            url: DOM.vcardUrl?.value?.trim() || '',
+            addr: DOM.vcardAddr?.value?.trim() || '',
+            qrString: generateVCardQR({
+              fn: DOM.vcardFN?.value,
+              org: DOM.vcardOrg?.value,
+              title: DOM.vcardTitle?.value,
+              tel: DOM.vcardTel?.value,
+              email: DOM.vcardEmail?.value,
+              url: DOM.vcardUrl?.value,
+              addr: DOM.vcardAddr?.value
+            })
+          };
+          
+        case 'isbn':
+          return DOM.isbnNumber?.value?.trim() || '';
+          
+        case 'image':
+          const text = DOM.qrImageText?.value?.trim() || '';
+          return {
+            text,
+            image: AppState.uploadedImage,
+            qrString: text
+          };
+          
+        default:
+          return '';
+      }
+    }
+
+    function generateQRWithLogo(qrData, size, foreground, background, logoSrc) {
+      const container = DOM.qrOutput;
+      container.innerHTML = '';
+      
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      container.appendChild(canvas);
+      
+      try {
+        const qr = new QRCode(canvas, {
+          text: qrData,
+          width: size,
+          height: size,
+          colorDark: foreground,
+          colorLight: background,
+          correctLevel: QRCode.CorrectLevel.H
+        });
+        
+        setTimeout(() => {
+          if (logoSrc) {
+            const ctx = canvas.getContext('2d');
+            const logo = new Image();
+            logo.crossOrigin = 'anonymous';
+            logo.onload = () => {
+              const logoSize = Math.floor(size * 0.2);
+              const x = (size - logoSize) / 2;
+              const y = (size - logoSize) / 2;
+              
+              ctx.fillStyle = background;
+              ctx.fillRect(x - 5, y - 5, logoSize + 10, logoSize + 10);
+              ctx.drawImage(logo, x, y, logoSize, logoSize);
+            };
+            logo.src = logoSrc;
+          }
+        }, 100);
+        
+        return true;
+      } catch (error) {
+        console.error('QR with logo error:', error);
+        return false;
+      }
+    }
+
+    function generateQR() {
+      const type = AppState.currentQRType;
+      const data = getQRData();
+      const foreground = DOM.qrForeground?.value || '#000000';
+      const background = DOM.qrBackground?.value || '#ffffff';
+      const size = parseInt(DOM.qrSize?.value) || 256;
+      const errorLevel = DOM.qrError?.value || 'M';
+      
+      if (!data || (typeof data === 'string' && !data.trim())) {
+        showToast('Tafadhali ingiza data ya QR code', 'error');
+        return;
+      }
+      
+      if (type === 'isbn') {
+        const validation = validateISBN(data);
+        if (!validation.valid) {
+          showToast(validation.message, 'error');
+          return;
+        }
+      }
+      
+      if (type === 'wifi' && !data.ssid) {
+        showToast('Tafadhali weka jina la WiFi network', 'error');
+        return;
+      }
+      
+      if (type === 'email' && !data.to) {
+        showToast('Tafadhali weka anwani ya email', 'error');
+        return;
+      }
+      
+      if (DOM.qrOutput) {
+        DOM.qrOutput.innerHTML = '';
+      }
+      
+      try {
+        let qrData = data;
+        if (typeof data === 'object' && data.qrString) {
+          qrData = data.qrString;
+        }
+        
+        if (type === 'image' && AppState.uploadedImage) {
+          generateQRWithLogo(qrData, size, foreground, background, AppState.uploadedImage);
+        } else {
+          new QRCode(DOM.qrOutput, {
+            text: qrData,
+            width: size,
+            height: size,
+            colorDark: foreground,
+            colorLight: background,
+            correctLevel: QRCode.CorrectLevel[errorLevel] || QRCode.CorrectLevel.M
+          });
+        }
+        
+        AppState.generatedQRData = {
+          type: 'qr',
+          format: type,
+          data: typeof data === 'object' ? (data.qrString || data) : data,
+          settings: { foreground, background, size, errorLevel }
+        };
+        
+        saveToHistory(AppState.generatedQRData);
+        showToast('QR Code imezalishwa kikamilifu!', 'success');
+        
+      } catch (error) {
+        console.error('QR Generation Error:', error);
+        if (DOM.qrOutput) {
+          DOM.qrOutput.innerHTML = `<p class="output-placeholder" style="color: #ef4444;">
+            <i class="fas fa-exclamation-triangle"></i><br>
+            Hitilafu: ${error.message || 'Imeshindikana kuzalisha QR'}
+          </p>`;
+        }
+        showToast('Hitilafu katika kuzalisha QR code', 'error');
+      }
+    }
+
+    function updateBarcodeHint() {
+      const type = DOM.barcodeType?.value || 'code128';
+      const hints = {
+        code128: 'Code128: Herufi na namba zozote',
+        ean13: 'EAN-13: Tarakimu 12-13 pekee',
+        ean8: 'EAN-8: Tarakimu 7-8 pekee',
+        upc: 'UPC-A: Tarakimu 11-12 pekee',
+        codabar: 'Codabar: Namba na A,B,C,D',
+        itf14: 'ITF-14: Tarakimu 14 pekee',
+        msi: 'MSI: Namba pekee',
+        pharmacode: 'Pharmacode: Namba 3-6'
+      };
+      if (DOM.barcodeHint) {
+        DOM.barcodeHint.innerHTML = `<i class="fas fa-info-circle"></i> ${hints[type] || ''}`;
+      }
+    }
+
+    function generateBarcode() {
+      const input = DOM.barcodeInput?.value?.trim() || '';
+      const format = DOM.barcodeType?.value || 'code128';
+      const lineColor = DOM.barcodeColor?.value || '#000000';
+      const background = DOM.barcodeBg?.value || '#ffffff';
+      
+      if (!input) {
+        showToast('Tafadhali ingiza data ya barcode', 'error');
+        return;
+      }
+      
+      const validations = {
+        ean13: { pattern: /^\d{12,13}$/, msg: 'EAN-13 inahitaji tarakimu 12-13' },
+        ean8: { pattern: /^\d{7,8}$/, msg: 'EAN-8 inahitaji tarakimu 7-8' },
+        upc: { pattern: /^\d{11,12}$/, msg: 'UPC inahitaji tarakimu 11-12' },
+        itf14: { pattern: /^\d{14}$/, msg: 'ITF-14 inahitaji tarakimu 14' },
+        msi: { pattern: /^\d+$/, msg: 'MSI inahitaji namba pekee' },
+        pharmacode: { pattern: /^\d{3,6}$/, msg: 'Pharmacode inahitaji tarakimu 3-6' }
+      };
+      
+      if (validations[format] && !validations[format].pattern.test(input.replace(/[-\s]/g, ''))) {
+        showToast(validations[format].msg, 'error');
+        return;
+      }
+      
+      if (DOM.barcodeOutput) {
+        DOM.barcodeOutput.innerHTML = '<svg id="barcode-canvas"></svg>';
+      }
+      
+      try {
+        JsBarcode('#barcode-canvas', input, {
+          format: AppConfig.barcodeFormats[format] || 'CODE128',
+          lineColor: lineColor,
+          background: background,
+          width: 2,
+          height: 100,
+          displayValue: true,
+          font: 'Poppins',
+          fontSize: 14,
+          margin: 15,
+          textMargin: 5,
+          textAlign: 'center',
+          textPosition: 'bottom',
+          textColor: lineColor
+        });
+        
+        AppState.generatedBarcodeData = {
+          type: 'barcode',
+          format: format,
+          data: input,
+          settings: { lineColor, background }
+        };
+        
+        saveToHistory(AppState.generatedBarcodeData);
+        showToast('Barcode imezalishwa kikamilifu!', 'success');
+        
+      } catch (error) {
+        console.error('Barcode Generation Error:', error);
+        if (DOM.barcodeOutput) {
+          DOM.barcodeOutput.innerHTML = `<p class="output-placeholder" style="color: #ef4444;">
+            <i class="fas fa-exclamation-triangle"></i><br>
+            Hitilafu: ${error.message || 'Imeshindikana kuzalisha barcode'}
+          </p>`;
+        }
+        showToast('Hitilafu: ' + (error.message || 'Imeshindikana'), 'error');
+      }
+    }
+
+    function onScanSuccess(decodedText, decodedResult) {
+      if (DOM.scanText) DOM.scanText.textContent = decodedText;
+      if (DOM.scanResult) DOM.scanResult.classList.add('show');
+      
+      copyToClipboard(decodedText);
+      
+      saveToHistory({
+        type: 'qr',
+        format: 'scanned',
+        data: decodedText,
+        scanned: true,
+        timestamp: new Date().toISOString()
+      });
+      
+      showToast('Code imesomwa! Imenakiliwa kwenye clipboard', 'success');
+    }
+
+    function onScanFailure(error) {
+      // Silent failure
+    }
+
+    async function startCamera() {
+      if (!DOM.reader || AppState.isCameraRunning) return;
+      
+      try {
+        if (!AppState.html5QrCode) {
+          AppState.html5QrCode = new Html5Qrcode('reader');
+        }
+        
+        await AppState.html5QrCode.start(
+          { facingMode: 'environment' },
+          {
+            fps: 10,
+            qrbox: { width: 250, height: 250 },
+            aspectRatio: 1.0
+          },
+          onScanSuccess,
+          onScanFailure
+        );
+        
+        AppState.isCameraRunning = true;
+        
+        if (DOM.startCameraBtn) DOM.startCameraBtn.style.display = 'none';
+        if (DOM.stopCameraBtn) DOM.stopCameraBtn.style.display = 'inline-flex';
+        
+        showToast('Camera imeanzishwa! Elekeza kwenye code', 'info');
+        
+      } catch (error) {
+        console.error('Camera Error:', error);
+        
+        if (error.name === 'NotAllowedError') {
+          showToast('Ruhusa ya kamera imekataliwa. Tafadhali ruhusu kwenye browser', 'error');
+        } else if (error.name === 'NotFoundError') {
+          showToast('Hakuna camera iliyogunduliwa kwenye kifaa hiki', 'error');
+        } else if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
+          showToast('Kamera inahitaji HTTPS. Tumia localhost au server yenye SSL', 'error');
+        } else {
+          showToast('Hitilafu ya camera: ' + error.message, 'error');
+        }
+      }
+    }
+
+    async function stopCamera() {
+      if (!AppState.html5QrCode || !AppState.isCameraRunning) return;
+      
+      try {
+        await AppState.html5QrCode.stop();
+        AppState.isCameraRunning = false;
+        
+        if (DOM.startCameraBtn) DOM.startCameraBtn.style.display = 'inline-flex';
+        if (DOM.stopCameraBtn) DOM.stopCameraBtn.style.display = 'none';
+        
+        showToast('Camera imezimwa', 'info');
+        
+      } catch (error) {
+        console.error('Stop Camera Error:', error);
+      }
+    }
+
+    async function scanImageFile(file) {
+      if (!file) return;
+      
+      try {
+        showToast('Inasoma picha...', 'info');
+        
+        if (!AppState.html5QrCode) {
+          AppState.html5QrCode = new Html5Qrcode('reader');
+        }
+        
+        const result = await AppState.html5QrCode.scanFile(file, true);
+        
+        if (DOM.scanText) DOM.scanText.textContent = result;
+        if (DOM.scanResult) DOM.scanResult.classList.add('show');
+        
+        copyToClipboard(result);
+        saveToHistory({
+          type: 'qr',
+          format: 'scanned',
+          data: result,
+          scanned: true,
+          source: 'image'
+        });
+        
+        showToast('Picha imesomwa kikamilifu!', 'success');
+        
+      } catch (error) {
+        console.error('Image Scan Error:', error);
+        showToast('Haikuweza kusoma picha: ' + (error.message || 'Code haigunduliki'), 'error');
+      }
+    }
+
+    function handleImageUpload(file, isForQR = true) {
+      if (!file) return;
+      
+      if (!file.type.startsWith('image/')) {
+        showToast('Tafadhali chagua faili ya picha', 'error');
+        return;
+      }
+      
+      if (file.size > 2 * 1024 * 1024) {
+        showToast('Picha ni kubwa sana. Chagua chini ya 2MB', 'error');
+        return;
+      }
+      
+      const reader = new FileReader();
+      
+      reader.onload = (e) => {
+        AppState.uploadedImage = e.target.result;
+        
+        if (isForQR) {
+          if (DOM.imagePreviewImg) DOM.imagePreviewImg.src = AppState.uploadedImage;
+          if (DOM.imagePreview) DOM.imagePreview.classList.add('show');
+          if (DOM.imageUploadArea) DOM.imageUploadArea.style.display = 'none';
+          showToast('Picha imepakiwa! Bonyeza "Zalisha" kutengeneza QR', 'success');
+        }
+      };
+      
+      reader.onerror = () => {
+        showToast('Hitilafu katika kusoma picha', 'error');
+      };
+      
+      reader.readAsDataURL(file);
+    }
+
+    function removeUploadedImage() {
+      AppState.uploadedImage = null;
+      
+      if (DOM.imagePreview) DOM.imagePreview.classList.remove('show');
+      if (DOM.imageUploadArea) DOM.imageUploadArea.style.display = 'block';
+      if (DOM.imageUpload) DOM.imageUpload.value = '';
+      
+      showToast('Picha imeondolewa', 'info');
+    }
+
+    // Business Card Functions
+    function selectCardType(type) {
+      AppState.currentCardType = type;
+      
+      document.querySelectorAll('.card-type-option').forEach(opt => {
+        opt.classList.toggle('active', opt.dataset.cardType === type);
+      });
+      
+      document.querySelectorAll('.card-form').forEach(form => {
+        form.classList.add('hidden');
+      });
+      
+      const activeForm = document.getElementById(`card-form-${type}`);
+      if (activeForm) {
+        activeForm.classList.remove('hidden');
+      }
+    }
+
+    function setBCOrientation(orient) {
+      AppState.bcOrientation = orient;
+      
+      document.querySelectorAll('.orientation-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.orient === orient);
+      });
+      
+      const preview = document.getElementById('businessCardPreview');
+      if (preview) {
+        preview.classList.toggle('portrait', orient === 'portrait');
+      }
+      
+      generateBusinessCard();
+    }
+
+    function handleBCLogoUpload(file) {
+      if (!file) return;
+      
+      if (!file.type.startsWith('image/')) {
+        showToast('Tafadhali chagua faili ya picha', 'error');
+        return;
+      }
+      
+      if (file.size > 2 * 1024 * 1024) {
+        showToast('Logo ni kubwa sana. Chagua chini ya 2MB', 'error');
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        AppState.bcLogoImage = e.target.result;
+        document.getElementById('bcLogoPreviewImg').src = AppState.bcLogoImage;
+        document.getElementById('bcLogoPreview').style.display = 'block';
+        document.getElementById('bcLogoUploadArea').style.display = 'none';
+        generateBusinessCard();
+        showToast('Logo imepakiwa!', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeBCLogo() {
+      AppState.bcLogoImage = null;
+      document.getElementById('bcLogoPreview').style.display = 'none';
+      document.getElementById('bcLogoUploadArea').style.display = 'block';
+      document.getElementById('bcLogoUpload').value = '';
+      generateBusinessCard();
+    }
+
+    function generateBusinessCardQR() {
+      const vcardData = {
+        fn: document.getElementById('bc-name')?.value || '',
+        title: document.getElementById('bc-title')?.value || '',
+        org: document.getElementById('bc-company')?.value || '',
+        tel: document.getElementById('bc-phone')?.value || '',
+        email: document.getElementById('bc-email')?.value || '',
+        url: document.getElementById('bc-website')?.value || '',
+        addr: document.getElementById('bc-address')?.value || ''
+      };
+      
+      const qrString = generateVCardQR(vcardData);
+      const qrContainer = document.getElementById('bcQRPreview');
+      
+      if (qrContainer) {
+        qrContainer.innerHTML = '';
+        try {
+          new QRCode(qrContainer, {
+            text: qrString,
+            width: 150,
+            height: 150,
+            colorDark: '#000000',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } catch (e) {
+          console.error('BC QR Error:', e);
+        }
+      }
+    }
+
+    function downloadBCQR() {
+      const qrContainer = document.getElementById('bcQRPreview');
+      if (qrContainer) {
+        downloadAsPNG(qrContainer, 'business-card-qr');
+      }
+    }
+
+    function generateBusinessCard() {
+      const name = document.getElementById('bc-name').value || 'Jina Lako';
+      const title = document.getElementById('bc-title').value || 'Cheo';
+      const company = document.getElementById('bc-company').value || 'Kampuni';
+      const phone = document.getElementById('bc-phone').value || '';
+      const email = document.getElementById('bc-email').value || '';
+      const website = document.getElementById('bc-website').value || '';
+      const address = document.getElementById('bc-address').value || '';
+      const color = document.getElementById('bc-color').value || '#667eea';
+
+      document.getElementById('bcDisplayName').textContent = name;
+      document.getElementById('bcDisplayTitle').textContent = title;
+      document.getElementById('bcDisplayCompany').textContent = company.toUpperCase();
+      document.getElementById('bcDisplayPhone').textContent = phone || '-';
+      document.getElementById('bcDisplayEmail').textContent = email || '-';
+      document.getElementById('bcDisplayWebsite').textContent = website || '-';
+      document.getElementById('bcDisplayAddress').textContent = address || '-';
+
+      const preview = document.getElementById('businessCardPreview');
+      preview.style.background = `linear-gradient(135deg, ${color} 0%, ${adjustColor(color, -40)} 100%)`;
+
+      const logoDisplay = document.getElementById('bcLogoDisplay');
+      if (AppState.bcLogoImage) {
+        logoDisplay.innerHTML = `<img src="${AppState.bcLogoImage}" alt="Logo">`;
+      } else {
+        logoDisplay.innerHTML = '<i class="fas fa-building"></i>';
+      }
+
+      // Generate QR automatically
+      generateBusinessCardQR();
+    }
+
+    function adjustColor(color, amount) {
+      const num = parseInt(color.replace('#', ''), 16);
+      const r = Math.max(0, Math.min(255, (num >> 16) + amount));
+      const g = Math.max(0, Math.min(255, ((num >> 8) & 0x00FF) + amount));
+      const b = Math.max(0, Math.min(255, (num & 0x00FF) + amount));
+      return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
+    }
+
+    // ID Card Functions
+    function handleIDCompanyLogoUpload(file) {
+      if (!file) return;
+      
+      if (!file.type.startsWith('image/')) {
+        showToast('Tafadhali chagua faili ya picha', 'error');
+        return;
+      }
+      
+      if (file.size > 2 * 1024 * 1024) {
+        showToast('Logo ni kubwa sana. Chagua chini ya 2MB', 'error');
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        AppState.idCompanyLogo = e.target.result;
+        document.getElementById('idCompanyLogoImg').src = AppState.idCompanyLogo;
+        document.getElementById('idCompanyLogoPreview').style.display = 'block';
+        document.getElementById('idCompanyLogoArea').style.display = 'none';
+        generateIDCard();
+        showToast('Logo ya kampuni imepakiwa!', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeIDCompanyLogo() {
+      AppState.idCompanyLogo = null;
+      document.getElementById('idCompanyLogoPreview').style.display = 'none';
+      document.getElementById('idCompanyLogoArea').style.display = 'block';
+      document.getElementById('idCompanyLogoUpload').value = '';
+      generateIDCard();
+    }
+
+    function handleIDPhotoUpload(file) {
+      if (!file) return;
+      
+      if (!file.type.startsWith('image/')) {
+        showToast('Tafadhali chagua faili ya picha', 'error');
+        return;
+      }
+      
+      if (file.size > 3 * 1024 * 1024) {
+        showToast('Picha ni kubwa sana. Chagua chini ya 3MB', 'error');
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        AppState.idPhotoImage = e.target.result;
+        document.getElementById('idPhotoPreviewImg').src = AppState.idPhotoImage;
+        document.getElementById('idPhotoPreview').style.display = 'block';
+        document.getElementById('idPhotoUploadArea').style.display = 'none';
+        generateIDCard();
+        showToast('Picha imepakiwa!', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeIDPhoto() {
+      AppState.idPhotoImage = null;
+      document.getElementById('idPhotoPreview').style.display = 'none';
+      document.getElementById('idPhotoUploadArea').style.display = 'block';
+      document.getElementById('idPhotoUpload').value = '';
+      generateIDCard();
+    }
+
+    function generateIDCardQR() {
+      const idData = {
+        fn: document.getElementById('id-fullname')?.value || '',
+        id: document.getElementById('id-number')?.value || '',
+        company: document.getElementById('id-company-name')?.value || '',
+        position: document.getElementById('id-position')?.value || ''
+      };
+      
+      const qrString = `ID:${idData.id};NAME:${idData.fn};COMPANY:${idData.company};POS:${idData.position}`;
+      const qrContainer = document.getElementById('idQRPreview');
+      
+      if (qrContainer) {
+        qrContainer.innerHTML = '';
+        try {
+          new QRCode(qrContainer, {
+            text: qrString,
+            width: 150,
+            height: 150,
+            colorDark: '#000000',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } catch (e) {
+          console.error('ID QR Error:', e);
+        }
+      }
+    }
+
+    function downloadIDQR() {
+      const qrContainer = document.getElementById('idQRPreview');
+      if (qrContainer) {
+        downloadAsPNG(qrContainer, 'id-card-qr');
+      }
+    }
+
+    function generateIDCard() {
+      const compName = document.getElementById('id-company-name').value || 'Tech Solutions Ltd';
+      const compDept = document.getElementById('id-company-dept').value || 'Human Resources';
+      const name = document.getElementById('id-fullname').value || 'Juma Mwalimu Juma';
+      const idNum = document.getElementById('id-number').value || 'TZN-123456789';
+      const dob = document.getElementById('id-dob').value || '1990-01-15';
+      const gender = document.getElementById('id-gender').value || 'Mwanaume';
+      const position = document.getElementById('id-position').value || 'Mfanyakazi';
+      const issueDate = document.getElementById('id-issue-date').value || '2024-01-01';
+      const signature = document.getElementById('id-signature-text').value || 'J. M. Juma';
+      
+      document.getElementById('idDisplayCompanyName').textContent = compName;
+      document.getElementById('idDisplayCompanyDept').textContent = compDept;
+      document.getElementById('idDisplayName').textContent = name;
+      document.getElementById('idDisplayNumber').textContent = idNum;
+      document.getElementById('idDisplayDOB').textContent = formatDateDisplay(dob);
+      document.getElementById('idDisplayGender').textContent = gender;
+      document.getElementById('idDisplayPosition').textContent = position;
+      document.getElementById('idDisplaySignature').textContent = signature;
+      document.getElementById('idDisplayIssueDate').textContent = formatDateDisplay(issueDate);
+      
+      // Calculate expiry (2 years from issue)
+      const expDate = new Date(issueDate);
+      expDate.setFullYear(expDate.getFullYear() + 2);
+      document.getElementById('idDisplayExpiry').textContent = formatDateDisplay(expDate.toISOString().split('T')[0]);
+      
+      const logoDisplay = document.getElementById('idCompanyLogoDisplay');
+      if (AppState.idCompanyLogo) {
+        logoDisplay.innerHTML = `<img src="${AppState.idCompanyLogo}" alt="Logo">`;
+      } else {
+        logoDisplay.innerHTML = '<i class="fas fa-building"></i>';
+      }
+      
+      const photoDisplay = document.getElementById('idPhotoDisplay');
+      if (AppState.idPhotoImage) {
+        photoDisplay.innerHTML = `<img src="${AppState.idPhotoImage}" alt="ID Photo">`;
+      } else {
+        photoDisplay.innerHTML = '<i class="fas fa-user id-card-photo-placeholder"></i>';
+      }
+      
+      // Generate barcode for ID
+      try {
+        JsBarcode('#id-barcode', idNum, {
+          format: 'CODE128',
+          width: 1.5,
+          height: 40,
+          displayValue: false,
+          margin: 0
+        });
+      } catch(e) {
+        console.log('Barcode generation pending');
+      }
+      
+      // Generate QR
+      generateIDCardQR();
+      
+      showToast('ID Card imezalishwa!', 'success');
+    }
+
+    function formatDateDisplay(dateStr) {
+      if (!dateStr) return '-';
+      const d = new Date(dateStr);
+      return d.toLocaleDateString('sw-TZ', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    // Passport Functions
+    function handlePassportUpload(file) {
+      if (!file) return;
+      
+      if (!file.type.startsWith('image/')) {
+        showToast('Tafadhali chagua faili ya picha', 'error');
+        return;
+      }
+      
+      if (file.size > 3 * 1024 * 1024) {
+        showToast('Picha ni kubwa sana. Chagua chini ya 3MB', 'error');
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        AppState.passportImage = e.target.result;
+        document.getElementById('passportPreviewImg').src = AppState.passportImage;
+        document.getElementById('passportPreview').style.display = 'block';
+        document.getElementById('passportUploadArea').style.display = 'none';
+        generatePassport();
+        showToast('Picha ya passport imepakiwa!', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removePassportPhoto() {
+      AppState.passportImage = null;
+      document.getElementById('passportPreview').style.display = 'none';
+      document.getElementById('passportUploadArea').style.display = 'block';
+      document.getElementById('passportUpload').value = '';
+      generatePassport();
+    }
+
+    function generatePassport() {
+      const name = document.getElementById('pp-name').value || 'Jina Lako';
+      const id = document.getElementById('pp-id').value || 'TZN-123456789';
+      const bgColor = document.getElementById('pp-background').value || 'blue';
+      
+      document.getElementById('ppDisplayName').textContent = name;
+      document.getElementById('ppDisplayID').textContent = id;
+      
+      const photoDisplay = document.getElementById('passportPhotoDisplay');
+      if (AppState.passportImage) {
+        photoDisplay.innerHTML = `<img src="${AppState.passportImage}" alt="Passport Photo">`;
+      } else {
+        photoDisplay.innerHTML = '<i class="fas fa-user passport-photo-placeholder"></i>';
+      }
+      
+      const preview = document.getElementById('passportPreview');
+      const bgColors = {
+        blue: 'linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)',
+        white: 'linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%)',
+        red: 'linear-gradient(135deg, #dc2626 0%, #ef4444 100%)',
+        green: 'linear-gradient(135deg, #16a34a 0%, #22c55e 100%)',
+        gray: 'linear-gradient(135deg, #374151 0%, #6b7280 100%)'
+      };
+      preview.style.background = bgColors[bgColor] || bgColors.blue;
+      
+      if (bgColor === 'white') {
+        preview.style.color = '#1f2937';
+      } else {
+        preview.style.color = 'white';
+      }
+      
+      showToast('Passport Photo imezalishwa!', 'success');
+    }
+
+    function downloadCard(type) {
+      const elementIds = {
+        business: 'businessCardPreview',
+        id: 'idCardPreview',
+        passport: 'passportPreview'
+      };
+      
+      const element = document.getElementById(elementIds[type]);
+      if (!element) return;
+      
+      showToast('Inatengeneza picha...', 'info');
+      
+      html2canvas(element, {
+        scale: 2,
+        backgroundColor: null,
+        useCORS: true
+      }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = `${type}-card-${Date.now()}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast(`${type === 'business' ? 'Business Card' : type === 'id' ? 'ID Card' : 'Passport Photo'} imepakuliwa!`, 'success');
+      }).catch(err => {
+        console.error('Download error:', err);
+        showToast('Hitilafu katika kupakua', 'error');
+      });
+    }
+
+    function printCard(type) {
+      const elementIds = {
+        business: 'businessCardPreview',
+        id: 'idCardPreview',
+        passport: 'passportPreview'
+      };
+      
+      const element = document.getElementById(elementIds[type]);
+      if (!element) return;
+      
+      html2canvas(element, {
+        scale: 2,
+        backgroundColor: null,
+        useCORS: true
+      }).then(canvas => {
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write(`
+          <html>
+            <head>
+              <title>Print ${type}</title>
+              <style>
+                body { margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+                img { max-width: 100%; height: auto; }
+                @media print { body { margin: 0; } }
+              </style>
+            </head>
+            <body>
+              <img src="${canvas.toDataURL('image/png')}" onload="window.print(); window.close();">
+            </body>
+          </html>
+        `);
+        printWindow.document.close();
+      });
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(AppConfig.storageKeys.theme);
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      
+      let theme = saved || (systemDark ? 'dark' : 'light');
+      
+      applyTheme(theme);
+      
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+        if (!localStorage.getItem(AppConfig.storageKeys.theme)) {
+          applyTheme(e.matches ? 'dark' : 'light');
+        }
+      });
+    }
+
+    function applyTheme(theme) {
+      DOM.html.setAttribute('data-theme', theme);
+      const isDark = theme === 'dark';
+      
+      if (DOM.themeToggle) {
+        const icon = DOM.themeToggle.querySelector('i');
+        const text = DOM.themeToggle.querySelector('span');
+        
+        if (icon) icon.className = `fas fa-${isDark ? 'sun' : 'moon'}`;
+        if (text) text.textContent = isDark ? 'Light' : 'Dark';
+      }
+      
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', isDark ? '#0f172a' : '#6366f1');
+      }
+    }
+
+    function toggleTheme() {
+      const current = DOM.html.getAttribute('data-theme') || 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      
+      applyTheme(next);
+      localStorage.setItem(AppConfig.storageKeys.theme, next);
+      showToast(`${next === 'dark' ? 'Dark' : 'Light'} mode imewashwa`, 'info');
+    }
+
+    function openHistoryPanel() {
+      if (DOM.historyPanel) DOM.historyPanel.classList.add('open');
+      if (DOM.overlay) DOM.overlay.classList.add('show');
+      renderHistoryList();
+    }
+
+    function closeHistoryPanel() {
+      if (DOM.historyPanel) DOM.historyPanel.classList.remove('open');
+      if (DOM.overlay) DOM.overlay.classList.remove('show');
+    }
+
+    function clearHistory() {
+      if (AppState.history.length === 0) {
+        showToast('Hakuna history ya kufuta', 'info');
+        return;
+      }
+      
+      if (confirm('Je, una uhakika unataka kufuta history yote?')) {
+        AppState.history = [];
+        localStorage.removeItem(AppConfig.storageKeys.history);
+        renderHistoryList();
+        showToast('History imefutwa kikamilifu', 'success');
+      }
+    }
+
+    function exportHistory() {
+      if (AppState.history.length === 0) {
+        showToast('Hakuna data ya kuuza nje', 'info');
+        return;
+      }
+      
+      const data = JSON.stringify(AppState.history, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `codemaster-history-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('History imeuzwa nje kama JSON', 'success');
+    }
+
+    function switchTab(tabId) {
+      DOM.tabBtns?.forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive);
+      });
+      
+      DOM.tabContents?.forEach(content => {
+        const isActive = content.id === tabId;
+        content.classList.toggle('active', isActive);
+        content.setAttribute('aria-hidden', !isActive);
+      });
+      
+      if (tabId !== 'scan' && AppState.isCameraRunning) {
+        stopCamera();
+      }
+      
+      closeHistoryPanel();
+    }
+
+    function toggleMobileMenu() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Tumia tabs ku-navigate', 'info');
+    }
+
+    function handleHeaderScroll() {
+      if (!DOM.header) return;
+      const scrolled = window.scrollY > 10;
+      DOM.header.classList.toggle('scrolled', scrolled);
+    }
+
+    function setupEventListeners() {
+      DOM.themeToggle?.addEventListener('click', toggleTheme);
+      
+      DOM.tabBtns?.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      
+      DOM.qrTypeGrid?.addEventListener('click', (e) => {
+        const card = e.target.closest('.qr-type-card');
+        if (card) selectQRType(card.dataset.type);
+      });
+      
+      DOM.generateQRBtn?.addEventListener('click', generateQR);
+      DOM.downloadQRBtn?.addEventListener('click', () => downloadAsPNG(DOM.qrOutput, 'qrcode'));
+      DOM.copyQRBtn?.addEventListener('click', () => {
+        const data = getQRData();
+        const qrString = typeof data === 'object' && data.qrString ? data.qrString : data;
+        if (qrString) copyToClipboard(qrString);
+      });
+      
+      DOM.generateBarcodeBtn?.addEventListener('click', generateBarcode);
+      DOM.downloadBarcodeBtn?.addEventListener('click', () => {
+        const svg = DOM.barcodeOutput?.querySelector('svg');
+        if (svg) {
+          const svgData = new XMLSerializer().serializeToString(svg);
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          const img = new Image();
+          
+          const svgSize = svg.getBoundingClientRect();
+          canvas.width = svgSize.width || 300;
+          canvas.height = svgSize.height || 150;
+          
+          img.onload = () => {
+            ctx.fillStyle = DOM.barcodeBg?.value || '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0);
+            
+            const link = document.createElement('a');
+            link.download = 'barcode.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('Barcode imepakuliwa!', 'success');
+          };
+          
+          img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
+        } else {
+          showToast('Hakuna barcode ya kupakua', 'error');
+        }
+      });
+      DOM.copyBarcodeBtn?.addEventListener('click', () => {
+        const data = DOM.barcodeInput?.value?.trim();
+        if (data) copyToClipboard(data);
+      });
+      
+      DOM.barcodeType?.addEventListener('change', updateBarcodeHint);
+      
+      DOM.qrSize?.addEventListener('input', (e) => {
+        if (DOM.qrSizeValue) DOM.qrSizeValue.textContent = e.target.value;
+      });
+      
+      const isbnInput = DOM.isbnNumber;
+      if (isbnInput) {
+        isbnInput.addEventListener('input', debounce((e) => {
+          const val = e.target.value.trim();
+          if (val.length > 0) {
+            const result = validateISBN(val);
+            if (DOM.isbnValidator) {
+              DOM.isbnValidator.style.display = 'flex';
+              DOM.isbnValidator.className = `isbn-validator ${result.valid ? 'valid' : 'invalid'}`;
+              DOM.isbnValidator.innerHTML = `<i class="fas fa-${result.valid ? 'check-circle' : 'times-circle'}"></i> ${result.message}`;
+            }
+          } else {
+            if (DOM.isbnValidator) DOM.isbnValidator.style.display = 'none';
+          }
+        }, 500));
+      }
+      
+      DOM.imageUploadArea?.addEventListener('click', () => DOM.imageUpload?.click());
+      DOM.imageUpload?.addEventListener('change', (e) => {
+        if (e.target.files[0]) handleImageUpload(e.target.files[0], true);
+      });
+      DOM.imageRemoveBtn?.addEventListener('click', removeUploadedImage);
+      DOM.imageReplaceBtn?.addEventListener('click', () => DOM.imageUpload?.click());
+      
+      if (DOM.imageUploadArea) {
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+          DOM.imageUploadArea.addEventListener(eventName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+          }, false);
+        });
+        
+        ['dragenter', 'dragover'].forEach(eventName => {
+          DOM.imageUploadArea.addEventListener(eventName, () => {
+            DOM.imageUploadArea.classList.add('dragover');
+          }, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+          DOM.imageUploadArea.addEventListener(eventName, () => {
+            DOM.imageUploadArea.classList.remove('dragover');
+          }, false);
+        });
+        
+        DOM.imageUploadArea.addEventListener('drop', (e) => {
+          const file = e.dataTransfer.files[0];
+          if (file) handleImageUpload(file, true);
+        }, false);
+      }
+      
+      DOM.startCameraBtn?.addEventListener('click', startCamera);
+      DOM.stopCameraBtn?.addEventListener('click', stopCamera);
+      DOM.imageUploadScan?.addEventListener('change', (e) => {
+        if (e.target.files[0]) scanImageFile(e.target.files[0]);
+        e.target.value = '';
+      });
+      
+      DOM.historyToggle?.addEventListener('click', openHistoryPanel);
+      DOM.historyClose?.addEventListener('click', closeHistoryPanel);
+      DOM.overlay?.addEventListener('click', closeHistoryPanel);
+      DOM.clearHistoryBtn?.addEventListener('click', clearHistory);
+      DOM.exportHistoryBtn?.addEventListener('click', exportHistory);
+      
+      DOM.mobileMenuToggle?.addEventListener('click', toggleMobileMenu);
+      
+      // Card type selector
+      document.querySelectorAll('.card-type-option').forEach(opt => {
+        opt.addEventListener('click', () => selectCardType(opt.dataset.cardType));
+      });
+      
+      // Orientation toggle
+      document.querySelectorAll('.orientation-btn').forEach(btn => {
+        btn.addEventListener('click', () => setBCOrientation(btn.dataset.orient));
+      });
+      
+      // Business Card events
+      document.getElementById('bcLogoUploadArea')?.addEventListener('click', () => {
+        document.getElementById('bcLogoUpload').click();
+      });
+      document.getElementById('bcLogoUpload')?.addEventListener('change', (e) => {
+        if (e.target.files[0]) handleBCLogoUpload(e.target.files[0]);
+      });
+      
+      ['bc-name', 'bc-title', 'bc-company', 'bc-phone', 'bc-email', 'bc-website', 'bc-address', 'bc-color'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', debounce(() => {
+          generateBusinessCard();
+        }, 300));
+      });
+      
+      // ID Card events
+      document.getElementById('idCompanyLogoArea')?.addEventListener('click', () => {
+        document.getElementById('idCompanyLogoUpload').click();
+      });
+      document.getElementById('idCompanyLogoUpload')?.addEventListener('change', (e) => {
+        if (e.target.files[0]) handleIDCompanyLogoUpload(e.target.files[0]);
+      });
+      
+      document.getElementById('idPhotoUploadArea')?.addEventListener('click', () => {
+        document.getElementById('idPhotoUpload').click();
+      });
+      document.getElementById('idPhotoUpload')?.addEventListener('change', (e) => {
+        if (e.target.files[0]) handleIDPhotoUpload(e.target.files[0]);
+      });
+      
+      ['id-fullname', 'id-number', 'id-dob', 'id-gender', 'id-position', 'id-company-name', 'id-company-dept', 'id-issue-date', 'id-signature-text'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', debounce(() => {
+          generateIDCard();
+        }, 300));
+      });
+      
+      // Passport events
+      document.getElementById('passportUploadArea')?.addEventListener('click', () => {
+        document.getElementById('passportUpload').click();
+      });
+      document.getElementById('passportUpload')?.addEventListener('change', (e) => {
+        if (e.target.files[0]) handlePassportUpload(e.target.files[0]);
+      });
+      
+      ['pp-name', 'pp-id', 'pp-background'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', debounce(() => {
+          generatePassport();
+        }, 300));
+      });
+      
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeHistoryPanel();
+          if (AppState.isCameraRunning) stopCamera();
+        }
+        
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          const activeTab = document.querySelector('.tab-btn.active')?.dataset.tab;
+          if (activeTab === 'generate') {
+            e.preventDefault();
+            generateQR();
+          }
+        }
+      });
+      
+      window.addEventListener('scroll', debounce(handleHeaderScroll, 100));
+      
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && AppState.isCameraRunning) {
+          stopCamera();
+        }
+      });
+      
+      window.addEventListener('beforeunload', () => {
+        if (AppState.isCameraRunning && AppState.html5QrCode) {
+          AppState.html5QrCode.stop().catch(() => {});
+        }
+      });
+    }
+
+    function cacheDOMElements() {
+      DOM.html = document.documentElement;
+      DOM.themeToggle = document.getElementById('themeToggle');
+      DOM.header = document.getElementById('mainHeader');
+      
+      DOM.tabBtns = document.querySelectorAll('.tab-btn');
+      DOM.tabContents = document.querySelectorAll('.tab-content');
+      
+      DOM.qrTypeGrid = document.getElementById('qrTypeGrid');
+      DOM.qrDynamicForm = document.getElementById('qrDynamicForm');
+      DOM.qrFormTypes = document.querySelectorAll('.qr-form-type');
+      DOM.qrForeground = document.getElementById('qr-foreground');
+      DOM.qrBackground = document.getElementById('qr-background');
+      DOM.qrSize = document.getElementById('qr-size');
+      DOM.qrSizeValue = document.getElementById('qrSizeValue');
+      DOM.qrError = document.getElementById('qr-error');
+      DOM.qrOutput = document.getElementById('qrcode-output');
+      DOM.generateQRBtn = document.getElementById('generateQRBtn');
+      DOM.downloadQRBtn = document.getElementById('downloadQRBtn');
+      DOM.copyQRBtn = document.getElementById('copyQRBtn');
+      
+      DOM.qrText = document.getElementById('qr-text');
+      DOM.qrUrl = document.getElementById('qr-url');
+      DOM.wifiSSID = document.getElementById('wifi-ssid');
+      DOM.wifiPassword = document.getElementById('wifi-password');
+      DOM.wifiHidden = document.getElementById('wifi-hidden');
+      DOM.emailTo = document.getElementById('email-to');
+      DOM.emailSubject = document.getElementById('email-subject');
+      DOM.emailBody = document.getElementById('email-body');
+      DOM.phoneNumber = document.getElementById('phone-number');
+      DOM.smsNumber = document.getElementById('sms-number');
+      DOM.smsMessage = document.getElementById('sms-message');
+      DOM.geoLat = document.getElementById('geo-lat');
+      DOM.geoLng = document.getElementById('geo-lng');
+      DOM.geoLabel = document.getElementById('geo-label');
+      DOM.vcardFN = document.getElementById('vcard-fn');
+      DOM.vcardOrg = document.getElementById('vcard-org');
+      DOM.vcardTitle = document.getElementById('vcard-title');
+      DOM.vcardTel = document.getElementById('vcard-tel');
+      DOM.vcardEmail = document.getElementById('vcard-email');
+      DOM.vcardUrl = document.getElementById('vcard-url');
+      DOM.vcardAddr = document.getElementById('vcard-addr');
+      DOM.isbnNumber = document.getElementById('isbn-number');
+      DOM.isbnValidator = document.getElementById('isbn-validator');
+      DOM.imageUploadArea = document.getElementById('imageUploadArea');
+      DOM.imageUpload = document.getElementById('imageUpload');
+      DOM.imagePreview = document.getElementById('imagePreview');
+      DOM.imagePreviewImg = document.getElementById('imagePreviewImg');
+      DOM.imageRemoveBtn = document.getElementById('imageRemoveBtn');
+      DOM.imageReplaceBtn = document.getElementById('imageReplaceBtn');
+      DOM.qrImageText = document.getElementById('qr-image-text');
+      
+      DOM.barcodeType = document.getElementById('barcode-type');
+      DOM.barcodeInput = document.getElementById('barcode-input');
+      DOM.barcodeColor = document.getElementById('barcode-color');
+      DOM.barcodeBg = document.getElementById('barcode-bg');
+      DOM.barcodeHint = document.getElementById('barcode-hint');
+      DOM.barcodeOutput = document.getElementById('barcode-output');
+      DOM.generateBarcodeBtn = document.getElementById('generateBarcodeBtn');
+      DOM.downloadBarcodeBtn = document.getElementById('downloadBarcodeBtn');
+      DOM.copyBarcodeBtn = document.getElementById('copyBarcodeBtn');
+      
+      DOM.startCameraBtn = document.getElementById('startCameraBtn');
+      DOM.stopCameraBtn = document.getElementById('stopCameraBtn');
+      DOM.imageUploadScan = document.getElementById('imageUploadScan');
+      DOM.reader = document.getElementById('reader');
+      DOM.scanResult = document.getElementById('scan-result');
+      DOM.scanText = document.getElementById('scan-text');
+      DOM.scanHistoryList = document.getElementById('scanHistoryList');
+      
+      DOM.historyToggle = document.getElementById('historyToggle');
+      DOM.historyPanel = document.getElementById('historyPanel');
+      DOM.historyClose = document.getElementById('historyClose');
+      DOM.historyList = document.getElementById('historyList');
+      DOM.clearHistoryBtn = document.getElementById('clearHistoryBtn');
+      DOM.exportHistoryBtn = document.getElementById('exportHistoryBtn');
+      DOM.overlay = document.getElementById('overlay');
+      
+      DOM.toastContainer = document.getElementById('toastContainer');
+      DOM.currentYear = document.getElementById('currentYear');
+      DOM.mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    }
+
+    function loadStoredData() {
+      const storedHistory = localStorage.getItem(AppConfig.storageKeys.history);
+      if (storedHistory) {
+        try {
+          AppState.history = JSON.parse(storedHistory);
+        } catch (e) {
+          console.error('Failed to parse history:', e);
+          AppState.history = [];
+        }
+      }
+      
+      const storedSettings = localStorage.getItem(AppConfig.storageKeys.settings);
+      if (storedSettings) {
+        try {
+          const settings = JSON.parse(storedSettings);
+          AppState.settings = { ...AppState.settings, ...settings };
+        } catch (e) {
+          console.error('Failed to parse settings:', e);
+        }
+      }
+    }
+
+    function init() {
+      console.log(`🚀 ${AppConfig.appName} v${AppConfig.version} initializing...`);
+      
+      if (DOM.currentYear) {
+        DOM.currentYear.textContent = new Date().getFullYear();
+      }
+      
+      cacheDOMElements();
+      initTheme();
+      loadStoredData();
+      setupEventListeners();
+      renderHistoryList();
+      updateBarcodeHint();
+      
+      handleHeaderScroll();
+      
+      // Initialize default card previews
+      setTimeout(() => {
+        generateBusinessCard();
+        generateIDCard();
+        generatePassport();
+      }, 500);
+      
+      console.log('✅ Application initialized successfully');
+      
+      if (!localStorage.getItem('codemaster_welcomed')) {
+        setTimeout(() => {
+          showToast('Karibu CodeMaster Pro! 🎉', 'success', 'Mfumo umewashwa');
+          localStorage.setItem('codemaster_welcomed', 'true');
+        }, 1000);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+    window.CodeMaster = {
+      generateQR,
+      generateBarcode,
+      downloadAsPNG,
+      copyToClipboard,
+      selectQRType,
+      startCamera,
+      stopCamera,
+      toggleTheme,
+      openHistoryPanel,
+      closeHistoryPanel,
+      generateBusinessCard,
+      generateIDCard,
+      generatePassport,
+      downloadCard,
+      printCard,
+      setBCOrientation,
+      downloadBCQR,
+      downloadIDQR
+    };
+
+  </script>
+</body>
+</html>
